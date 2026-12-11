@@ -58,3 +58,4 @@ reports/             cleaning log, and later the findings
 notebooks/           the analysis
 ```
 # USMines-Hazard-Analysis
+# USMines-Hazard-Analysis
