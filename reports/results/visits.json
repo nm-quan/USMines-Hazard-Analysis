@@ -1,0 +1,716 @@
+{
+  "matching_hazards": [
+    {
+      "injury": "Roof and rib falls",
+      "hazard": "v_roof",
+      "ratio": 0.9416,
+      "lo": 0.8774,
+      "hi": 1.0105,
+      "p": 0.0951,
+      "events": 1567,
+      "mines": 208,
+      "matched": true
+    },
+    {
+      "injury": "Roof and rib falls",
+      "hazard": "v_haul",
+      "ratio": 0.9728,
+      "lo": 0.9013,
+      "hi": 1.0499,
+      "p": 0.4783,
+      "events": 1567,
+      "mines": 208,
+      "matched": false
+    },
+    {
+      "injury": "Roof and rib falls",
+      "hazard": "v_mach",
+      "ratio": 1.0536,
+      "lo": 0.9602,
+      "hi": 1.1561,
+      "p": 0.2702,
+      "events": 1567,
+      "mines": 208,
+      "matched": false
+    },
+    {
+      "injury": "Roof and rib falls",
+      "hazard": "v_fire",
+      "ratio": 0.9541,
+      "lo": 0.8567,
+      "hi": 1.0626,
+      "p": 0.3925,
+      "events": 1567,
+      "mines": 208,
+      "matched": false
+    },
+    {
+      "injury": "Roof and rib falls",
+      "hazard": "v_vent",
+      "ratio": 1.0276,
+      "lo": 0.9313,
+      "hi": 1.1338,
+      "p": 0.588,
+      "events": 1567,
+      "mines": 208,
+      "matched": false
+    },
+    {
+      "injury": "Roof and rib falls",
+      "hazard": "v_elec",
+      "ratio": 1.0706,
+      "lo": 0.9772,
+      "hi": 1.1729,
+      "p": 0.1429,
+      "events": 1567,
+      "mines": 208,
+      "matched": false
+    },
+    {
+      "injury": "Roof and rib falls",
+      "hazard": "v_other",
+      "ratio": 1.0177,
+      "lo": 0.9449,
+      "hi": 1.0961,
+      "p": 0.6432,
+      "events": 1567,
+      "mines": 208,
+      "matched": false
+    },
+    {
+      "injury": "Powered haulage",
+      "hazard": "v_roof",
+      "ratio": 0.9303,
+      "lo": 0.8679,
+      "hi": 0.9971,
+      "p": 0.0412,
+      "events": 1484,
+      "mines": 392,
+      "matched": false
+    },
+    {
+      "injury": "Powered haulage",
+      "hazard": "v_haul",
+      "ratio": 0.983,
+      "lo": 0.915,
+      "hi": 1.056,
+      "p": 0.6386,
+      "events": 1484,
+      "mines": 392,
+      "matched": true
+    },
+    {
+      "injury": "Powered haulage",
+      "hazard": "v_mach",
+      "ratio": 0.9643,
+      "lo": 0.8783,
+      "hi": 1.0589,
+      "p": 0.4468,
+      "events": 1484,
+      "mines": 392,
+      "matched": false
+    },
+    {
+      "injury": "Powered haulage",
+      "hazard": "v_fire",
+      "ratio": 1.0853,
+      "lo": 0.9853,
+      "hi": 1.1954,
+      "p": 0.0972,
+      "events": 1484,
+      "mines": 392,
+      "matched": false
+    },
+    {
+      "injury": "Powered haulage",
+      "hazard": "v_vent",
+      "ratio": 1.0681,
+      "lo": 0.9679,
+      "hi": 1.1788,
+      "p": 0.1898,
+      "events": 1484,
+      "mines": 392,
+      "matched": false
+    },
+    {
+      "injury": "Powered haulage",
+      "hazard": "v_elec",
+      "ratio": 0.9727,
+      "lo": 0.8986,
+      "hi": 1.053,
+      "p": 0.494,
+      "events": 1484,
+      "mines": 392,
+      "matched": false
+    },
+    {
+      "injury": "Powered haulage",
+      "hazard": "v_other",
+      "ratio": 1.0947,
+      "lo": 1.0156,
+      "hi": 1.18,
+      "p": 0.018,
+      "events": 1484,
+      "mines": 392,
+      "matched": false
+    },
+    {
+      "injury": "Machinery",
+      "hazard": "v_roof",
+      "ratio": 0.9583,
+      "lo": 0.8907,
+      "hi": 1.0311,
+      "p": 0.2545,
+      "events": 1931,
+      "mines": 405,
+      "matched": false
+    },
+    {
+      "injury": "Machinery",
+      "hazard": "v_haul",
+      "ratio": 0.9215,
+      "lo": 0.8678,
+      "hi": 0.9786,
+      "p": 0.0077,
+      "events": 1931,
+      "mines": 405,
+      "matched": false
+    },
+    {
+      "injury": "Machinery",
+      "hazard": "v_mach",
+      "ratio": 0.9655,
+      "lo": 0.8943,
+      "hi": 1.0425,
+      "p": 0.3701,
+      "events": 1931,
+      "mines": 405,
+      "matched": true
+    },
+    {
+      "injury": "Machinery",
+      "hazard": "v_fire",
+      "ratio": 1.0608,
+      "lo": 0.9742,
+      "hi": 1.1551,
+      "p": 0.1745,
+      "events": 1931,
+      "mines": 405,
+      "matched": false
+    },
+    {
+      "injury": "Machinery",
+      "hazard": "v_vent",
+      "ratio": 0.9886,
+      "lo": 0.9175,
+      "hi": 1.0652,
+      "p": 0.7631,
+      "events": 1931,
+      "mines": 405,
+      "matched": false
+    },
+    {
+      "injury": "Machinery",
+      "hazard": "v_elec",
+      "ratio": 1.052,
+      "lo": 0.9843,
+      "hi": 1.1244,
+      "p": 0.1352,
+      "events": 1931,
+      "mines": 405,
+      "matched": false
+    },
+    {
+      "injury": "Machinery",
+      "hazard": "v_other",
+      "ratio": 1.0541,
+      "lo": 0.9928,
+      "hi": 1.1192,
+      "p": 0.0848,
+      "events": 1931,
+      "mines": 405,
+      "matched": false
+    },
+    {
+      "injury": "Fires, ignitions\nand floods",
+      "hazard": "v_roof",
+      "ratio": 0.9363,
+      "lo": 0.7886,
+      "hi": 1.1116,
+      "p": 0.4522,
+      "events": 641,
+      "mines": 195,
+      "matched": false
+    },
+    {
+      "injury": "Fires, ignitions\nand floods",
+      "hazard": "v_haul",
+      "ratio": 1.0249,
+      "lo": 0.8847,
+      "hi": 1.1874,
+      "p": 0.7427,
+      "events": 641,
+      "mines": 195,
+      "matched": false
+    },
+    {
+      "injury": "Fires, ignitions\nand floods",
+      "hazard": "v_mach",
+      "ratio": 0.9692,
+      "lo": 0.8096,
+      "hi": 1.1602,
+      "p": 0.7331,
+      "events": 641,
+      "mines": 195,
+      "matched": false
+    },
+    {
+      "injury": "Fires, ignitions\nand floods",
+      "hazard": "v_fire",
+      "ratio": 0.9502,
+      "lo": 0.8199,
+      "hi": 1.1012,
+      "p": 0.4972,
+      "events": 641,
+      "mines": 195,
+      "matched": true
+    },
+    {
+      "injury": "Fires, ignitions\nand floods",
+      "hazard": "v_vent",
+      "ratio": 0.928,
+      "lo": 0.7781,
+      "hi": 1.1067,
+      "p": 0.4056,
+      "events": 641,
+      "mines": 195,
+      "matched": true
+    },
+    {
+      "injury": "Fires, ignitions\nand floods",
+      "hazard": "v_elec",
+      "ratio": 1.0016,
+      "lo": 0.8693,
+      "hi": 1.154,
+      "p": 0.9826,
+      "events": 641,
+      "mines": 195,
+      "matched": false
+    },
+    {
+      "injury": "Fires, ignitions\nand floods",
+      "hazard": "v_other",
+      "ratio": 1.0841,
+      "lo": 0.9111,
+      "hi": 1.2898,
+      "p": 0.3627,
+      "events": 641,
+      "mines": 195,
+      "matched": false
+    },
+    {
+      "injury": "Slips and falls\n(comparison)",
+      "hazard": "v_roof",
+      "ratio": 0.9798,
+      "lo": 0.9193,
+      "hi": 1.0444,
+      "p": 0.5318,
+      "events": 2994,
+      "mines": 532,
+      "matched": false
+    },
+    {
+      "injury": "Slips and falls\n(comparison)",
+      "hazard": "v_haul",
+      "ratio": 1.0045,
+      "lo": 0.9485,
+      "hi": 1.0637,
+      "p": 0.8792,
+      "events": 2994,
+      "mines": 532,
+      "matched": false
+    },
+    {
+      "injury": "Slips and falls\n(comparison)",
+      "hazard": "v_mach",
+      "ratio": 1.0059,
+      "lo": 0.9405,
+      "hi": 1.0757,
+      "p": 0.8648,
+      "events": 2994,
+      "mines": 532,
+      "matched": false
+    },
+    {
+      "injury": "Slips and falls\n(comparison)",
+      "hazard": "v_fire",
+      "ratio": 1.0074,
+      "lo": 0.9424,
+      "hi": 1.077,
+      "p": 0.8283,
+      "events": 2994,
+      "mines": 532,
+      "matched": false
+    },
+    {
+      "injury": "Slips and falls\n(comparison)",
+      "hazard": "v_vent",
+      "ratio": 1.007,
+      "lo": 0.9392,
+      "hi": 1.0798,
+      "p": 0.8437,
+      "events": 2994,
+      "mines": 532,
+      "matched": false
+    },
+    {
+      "injury": "Slips and falls\n(comparison)",
+      "hazard": "v_elec",
+      "ratio": 0.963,
+      "lo": 0.9114,
+      "hi": 1.0175,
+      "p": 0.1794,
+      "events": 2994,
+      "mines": 532,
+      "matched": false
+    },
+    {
+      "injury": "Slips and falls\n(comparison)",
+      "hazard": "v_other",
+      "ratio": 1.0769,
+      "lo": 1.0228,
+      "hi": 1.1338,
+      "p": 0.0048,
+      "events": 2994,
+      "mines": 532,
+      "matched": false
+    },
+    {
+      "injury": "Handling materials\n(comparison)",
+      "hazard": "v_roof",
+      "ratio": 0.991,
+      "lo": 0.9527,
+      "hi": 1.0308,
+      "p": 0.6525,
+      "events": 5719,
+      "mines": 578,
+      "matched": false
+    },
+    {
+      "injury": "Handling materials\n(comparison)",
+      "hazard": "v_haul",
+      "ratio": 1.0078,
+      "lo": 0.9644,
+      "hi": 1.0532,
+      "p": 0.7288,
+      "events": 5719,
+      "mines": 578,
+      "matched": false
+    },
+    {
+      "injury": "Handling materials\n(comparison)",
+      "hazard": "v_mach",
+      "ratio": 0.9836,
+      "lo": 0.945,
+      "hi": 1.0238,
+      "p": 0.4183,
+      "events": 5719,
+      "mines": 578,
+      "matched": false
+    },
+    {
+      "injury": "Handling materials\n(comparison)",
+      "hazard": "v_fire",
+      "ratio": 1.0142,
+      "lo": 0.9618,
+      "hi": 1.0694,
+      "p": 0.6022,
+      "events": 5719,
+      "mines": 578,
+      "matched": false
+    },
+    {
+      "injury": "Handling materials\n(comparison)",
+      "hazard": "v_vent",
+      "ratio": 1.0282,
+      "lo": 0.9802,
+      "hi": 1.0786,
+      "p": 0.2547,
+      "events": 5719,
+      "mines": 578,
+      "matched": false
+    },
+    {
+      "injury": "Handling materials\n(comparison)",
+      "hazard": "v_elec",
+      "ratio": 0.9819,
+      "lo": 0.9399,
+      "hi": 1.0257,
+      "p": 0.4117,
+      "events": 5719,
+      "mines": 578,
+      "matched": false
+    },
+    {
+      "injury": "Handling materials\n(comparison)",
+      "hazard": "v_other",
+      "ratio": 1.0055,
+      "lo": 0.9618,
+      "hi": 1.0511,
+      "p": 0.8098,
+      "events": 5719,
+      "mines": 578,
+      "matched": false
+    }
+  ],
+  "visit_yield": [
+    {
+      "kind": "Other spot check",
+      "visits": 12686,
+      "on_site": 83571.0,
+      "dangers": 7846.0,
+      "serious": 2172.0,
+      "share_any_danger": 0.2494,
+      "share_any_serious": 0.0953,
+      "serious_per_10_hours": 0.2599,
+      "dangers_per_10_hours": 0.9388,
+      "serious_share_of_dangers": 0.2768
+    },
+    {
+      "kind": "After a written complaint",
+      "visits": 2129,
+      "on_site": 16607.5,
+      "dangers": 1985.0,
+      "serious": 668.0,
+      "share_any_danger": 0.3964,
+      "share_any_serious": 0.1724,
+      "serious_per_10_hours": 0.4022,
+      "dangers_per_10_hours": 1.1952,
+      "serious_share_of_dangers": 0.3365
+    },
+    {
+      "kind": "Full inspection",
+      "visits": 32413,
+      "on_site": 3401329.0,
+      "dangers": 368631.0,
+      "serious": 70469.0,
+      "share_any_danger": 0.6526,
+      "share_any_serious": 0.38,
+      "serious_per_10_hours": 0.2072,
+      "dangers_per_10_hours": 1.0838,
+      "serious_share_of_dangers": 0.1912
+    },
+    {
+      "kind": "After a spoken complaint",
+      "visits": 4884,
+      "on_site": 36796.25,
+      "dangers": 5085.0,
+      "serious": 1514.0,
+      "share_any_danger": 0.386,
+      "share_any_serious": 0.162,
+      "serious_per_10_hours": 0.4115,
+      "dangers_per_10_hours": 1.3819,
+      "serious_share_of_dangers": 0.2977
+    },
+    {
+      "kind": "Methane spot check",
+      "visits": 41842,
+      "on_site": 276134.75,
+      "dangers": 28747.0,
+      "serious": 5989.0,
+      "share_any_danger": 0.3844,
+      "share_any_serious": 0.1127,
+      "serious_per_10_hours": 0.2169,
+      "dangers_per_10_hours": 1.041,
+      "serious_share_of_dangers": 0.2083
+    }
+  ],
+  "complaints": {
+    "info": {
+      "visits": 6650,
+      "visits_with_an_injury_in_window": 5118,
+      "mines": 409,
+      "injuries": 54922
+    },
+    "windows": [
+      {
+        "level": "5-8 weeks before",
+        "ratio": 0.9985,
+        "lo": 0.9757,
+        "hi": 1.0218,
+        "p": 0.897
+      },
+      {
+        "level": "1-4 weeks before",
+        "ratio": 1.0463,
+        "lo": 0.9999,
+        "hi": 1.0949,
+        "p": 0.0505
+      },
+      {
+        "level": "1-4 weeks after",
+        "ratio": 1.0394,
+        "lo": 1.0058,
+        "hi": 1.0742,
+        "p": 0.0212
+      },
+      {
+        "level": "5-8 weeks after",
+        "ratio": 1.0301,
+        "lo": 0.9905,
+        "hi": 1.0714,
+        "p": 0.138
+      },
+      {
+        "level": "9-12 weeks after",
+        "ratio": 1.0258,
+        "lo": 0.9865,
+        "hi": 1.0668,
+        "p": 0.2011
+      }
+    ]
+  },
+  "full_inspections": {
+    "info": {
+      "inspections": 14201,
+      "median_days": 16.0,
+      "inspections_with_an_injury_in_window": 1306,
+      "mines": 482,
+      "injuries": 1947
+    },
+    "windows": [
+      {
+        "level": "5-8 weeks before",
+        "ratio": 0.8859,
+        "lo": 0.7493,
+        "hi": 1.0475,
+        "p": 0.1565
+      },
+      {
+        "level": "1-4 weeks before",
+        "ratio": 1.1152,
+        "lo": 0.9582,
+        "hi": 1.298,
+        "p": 0.1591
+      },
+      {
+        "level": "During the inspection",
+        "ratio": 0.9996,
+        "lo": 0.8678,
+        "hi": 1.1513,
+        "p": 0.995
+      },
+      {
+        "level": "1-4 weeks after",
+        "ratio": 0.9445,
+        "lo": 0.7933,
+        "hi": 1.1245,
+        "p": 0.5212
+      },
+      {
+        "level": "5-8 weeks after",
+        "ratio": 0.924,
+        "lo": 0.7915,
+        "hi": 1.0787,
+        "p": 0.3169
+      },
+      {
+        "level": "9-12 weeks after",
+        "ratio": 1.0677,
+        "lo": 0.9146,
+        "hi": 1.2464,
+        "p": 0.4069
+      }
+    ],
+    "by_mine_type": {
+      "Facility": [
+        {
+          "level": "5-8 weeks before",
+          "ratio": 0.8924,
+          "lo": 0.6603,
+          "hi": 1.206,
+          "p": 0.4587
+        },
+        {
+          "level": "1-4 weeks before",
+          "ratio": 0.9171,
+          "lo": 0.6816,
+          "hi": 1.2338,
+          "p": 0.5673
+        },
+        {
+          "level": "During the inspection",
+          "ratio": 0.9014,
+          "lo": 0.7237,
+          "hi": 1.1227,
+          "p": 0.3541
+        },
+        {
+          "level": "1-4 weeks after",
+          "ratio": 0.9339,
+          "lo": 0.6844,
+          "hi": 1.2744,
+          "p": 0.6665
+        },
+        {
+          "level": "5-8 weeks after",
+          "ratio": 0.9587,
+          "lo": 0.7522,
+          "hi": 1.2218,
+          "p": 0.733
+        },
+        {
+          "level": "9-12 weeks after",
+          "ratio": 0.9598,
+          "lo": 0.7284,
+          "hi": 1.2648,
+          "p": 0.7707
+        }
+      ],
+      "Surface": [
+        {
+          "level": "5-8 weeks before",
+          "ratio": 0.8833,
+          "lo": 0.7219,
+          "hi": 1.0808,
+          "p": 0.2281
+        },
+        {
+          "level": "1-4 weeks before",
+          "ratio": 1.197,
+          "lo": 1.0032,
+          "hi": 1.4282,
+          "p": 0.0461
+        },
+        {
+          "level": "During the inspection",
+          "ratio": 1.0404,
+          "lo": 0.8726,
+          "hi": 1.2405,
+          "p": 0.6591
+        },
+        {
+          "level": "1-4 weeks after",
+          "ratio": 0.9487,
+          "lo": 0.7685,
+          "hi": 1.1711,
+          "p": 0.6241
+        },
+        {
+          "level": "5-8 weeks after",
+          "ratio": 0.9091,
+          "lo": 0.7471,
+          "hi": 1.1061,
+          "p": 0.3409
+        },
+        {
+          "level": "9-12 weeks after",
+          "ratio": 1.1131,
+          "lo": 0.9242,
+          "hi": 1.3406,
+          "p": 0.259
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,743 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=brand,citecolor=brand]{hyperref}
+
+\graphicspath{{figures/}}
+
+\definecolor{brand}{HTML}{2A78D6}
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{muted}{HTML}{52514E}
+\definecolor{rule}{HTML}{D9D8D3}
+
+\titleformat{\part}[display]{\sffamily\bfseries\color{brand}}{\large PART \thepart}{2pt}{\LARGE\color{ink}}[\vspace{2pt}{\color{brand}\titlerule[1.2pt]}]
+\titlespacing*{\part}{0pt}{0pt}{14pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{brand}\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\color{brand}\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{ink}}{}{0em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+
+\captionsetup{font=small,labelfont={bf,sf,color=brand},textfont=sf,justification=raggedright,singlelinecheck=false}
+\captionsetup[table]{position=top,skip=4pt}
+\setlist{nosep,leftmargin=1.4em,topsep=2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Can safety data warn us before people get hurt?}
+\fancyhead[R]{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{rule}\hrule width\headwidth height\headrulewidth}}
+
+% Let pages hold more floats, and put floats at the top of a float page instead of spreading them out
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\newcommand{\tm}{$\times$}
+\newcommand{\finding}[1]{\par\smallskip{\sffamily\bfseries\color{brand}#1}\par}
+
+\begin{document}
+
+% ----------------------------------------------------------------------------- title page
+\begin{titlepage}
+{\color{brand}\rule{\linewidth}{3pt}}
+\vspace*{3.2cm}
+
+{\sffamily\bfseries\fontsize{30}{36}\selectfont Can safety data warn us\\[2pt] before people get hurt?\par}
+\vspace{0.9cm}
+{\sffamily\Large\color{muted} And which safety checks actually work?\par}
+\vspace{0.4cm}
+{\sffamily\large\color{muted} A workplace incident and hazard analysis of US coal mines, 2015--2025\par}
+
+\vspace{2.4cm}
+{\color{rule}\rule{\linewidth}{0.6pt}}
+\vspace{0.3cm}
+
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\sffamily\color{muted} Author & Minh Quan Nguyen \\
+\sffamily\color{muted} Date & December 2026 \\
+\sffamily\color{muted} Data & US Mine Safety and Health Administration (MSHA) open government data \\
+\sffamily\color{muted} Code & \url{https://github.com/nm-quan/USMines-Hazard-Analysis} \\
+\end{tabularx}
+
+\vfill
+{\small\color{muted}\sffamily 19,048 injuries \quad$\cdot$\quad 426,841 hazards cited by inspectors \quad$\cdot$\quad 121,429 inspections \quad$\cdot$\quad 2,077 mines \par}
+\end{titlepage}
+
+% ----------------------------------------------------------------------------- executive summary
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+
+This report asks whether safety data can warn us before someone is seriously hurt, and which safety checks actually reduce harm. It uses ten years of public records from US coal mines: 2,077 mines, 19,048 injuries to mine employees, 426,841 hazards cited by inspectors and 121,429 inspections.
+
+\finding{Can the data warn us before people get hurt? Partly.}
+\begin{enumerate}
+\item \textbf{The total injury rate hides serious risk.} The minor injury rate fell 28\% between 2015--17 and 2023--25, while the lost time injury rate stayed at about 10.5 per million hours, within the same mines as well as across the industry. Low-energy causes such as handling materials and slips caused two thirds of injuries but 3 of the 96 deaths.
+\item \textbf{Minor reports carry early warnings.} A text model picked out minor injuries that read like serious ones: 30 of its top 50 had serious potential on a hand check, against 17 of 50 picked at random.
+\item \textbf{Most bad quarters are luck.} 98\% of quarters that looked clearly worse were within the range luck explains. Over 12 months, a limit for each mine does separate real change: mine-years above it stayed at 1.9 times normal the next year.
+\item \textbf{A mine's own injury record is the best warning.} Inspection findings added nothing to a forecast that already had it. Two signs did come before more injuries at the same mine: a visit after a miner's complaint (1.08\tm) and an accident in which nobody was hurt (1.05\tm).
+\item \textbf{A simple watch list works.} Last year's injury rate times this quarter's hours put 74\% of next quarter's injuries in the top tenth of mines, against 76\% for machine learning.
+\end{enumerate}
+
+\finding{Which safety checks work?}
+\begin{enumerate}[resume]
+\item \textbf{Complaints point to real problems.} Visits after a miner's complaint found 0.40 serious hazards per 10 inspector hours, about twice the rate of full inspections (0.21).
+\item \textbf{Injuries do not fall soon after a visit.} Neither complaint visits nor full inspections at surface mines were followed by fewer injuries in the next 12 weeks.
+\item \textbf{Citing a kind of hazard does not show up as fewer injuries of that kind.} No matching pair of citation and injury showed a clear link.
+\item \textbf{After a roof fall, roof control follow-up works.} A roof control citation within 30 days came before 14\% fewer repeat roof falls in the next six months, with no change in other injuries. Follow-up after haulage and machinery injuries showed no clear effect.
+\item \textbf{Most fixes do not stick.} 67\% of fixed violations were followed by the same rule broken again at the same mine within a year. A rule's track record predicts which fixes will fail about as well as machine learning.
+\end{enumerate}
+
+\finding{Recommendations}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}Y@{}}
+\toprule
+\textbf{Action} & \textbf{Evidence} \\
+\midrule
+1. Track serious-injury potential, not only the total injury rate & Minor injuries fell 28\% while lost time injuries stayed flat; flagged minor reports had serious potential 30 times in 50, against 17 at random \\
+2. Send checks where the risk is, and where workers point & The watch list's top tenth held 74\% of next quarter's injuries; complaint visits found serious hazards at twice the rate per hour of full inspections \\
+3. Fix the cause, not the symptom & 67\% of fixes were followed by the same problem within a year; roof control follow-up came before 14\% fewer repeat roof falls \\
+4. Put controls on what kills & Machinery maintenance ended in death or permanent disability 3.7\tm{} as often as other machinery work; rib falls were 6\tm{} as deadly per injury as roof falls \\
+5. Judge sites over 12 months, and audit how they record injuries & 98\% of bad quarters were normal swings; the share of injuries recorded as minor ranged from 5\% to 80\% between large underground mines \\
+\bottomrule
+\end{tabularx}
+}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ----------------------------------------------------------------------------- introduction
+\section{Introduction}
+
+\subsection{The question}
+
+A total injury rate counts every injury, from a cut finger to a death, and divides by hours worked. It is easy to track and easy to compare, so it is often the headline safety number. But the events that cause most injuries are not the events that kill, and a rate can fall while serious risk stays where it is. Safety teams also spend most of their effort on checks, such as inspections, citations and follow-up after incidents, without a clear measure of which checks work.
+
+This report asks one question in two parts:
+
+\begin{itemize}
+\item \textbf{Part I.} Can safety data warn us before people get hurt? Does the total rate track serious harm, do minor reports carry warnings, which changes at a site are real, and which signs come before injuries?
+\item \textbf{Part II.} Which safety checks actually work? What different visits find, whether injuries fall after them, which follow-up after an injury prevents a repeat, and which fixes last.
+\end{itemize}
+
+\subsection{Data}
+
+The data is the public record kept by the US Mine Safety and Health Administration (MSHA), published as open government data and refreshed weekly.\footnote{\url{https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp}} The analysis covers coal mines from 2015 to 2025.
+
+\begin{table}[htbp]
+\caption{The six source files.}
+\small
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+File & What it gives & Raw rows \\
+\midrule
+Accidents & Every reported injury, with degree of injury, days lost, cause and a short written description & 276,259 \\
+Violations & Hazards inspectors cited, flagged ``significant and substantial'' when serious, with fix dates & 3,119,666 \\
+Inspections & Every inspection, with its type, dates and inspector hours & 1,167,493 \\
+Mine hours & Hours worked at each mine every quarter, for injury rates & 2,784,728 \\
+Contractor hours & Hours worked by contractor companies & 1,373,586 \\
+Mines & Mine type, status and location & 92,153 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Terms}
+
+Injury rates are given per million hours worked, the usual basis for the total injury frequency rate (TIFR) and lost time injury frequency rate (LTIFR). Table~\ref{tab:terms} sets out these and the other terms used throughout the report.
+
+\begin{table}[htbp]
+\caption{Terms used in this report.}\label{tab:terms}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}Y@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Injury rate & Injuries per million hours worked, about 500 people working full time for a year. All injuries together give the total injury frequency rate (TIFR). \\
+Minor injury & The worker came back for the next shift (MSHA degree codes 05 and 06). \\
+Lost time injury & The worker missed at least one full shift, or worse (codes 01 to 04). These give the lost time injury frequency rate (LTIFR). \\
+Serious injury & Death or permanent disability (codes 01 and 02), a part of lost time. \\
+Serious hazard & A violation an inspector marked ``significant and substantial'': reasonably likely to cause a reasonably serious injury. \\
+Mine-quarter & One mine in one three-month period, the unit of most of the analysis. \\
+Within the same mines & Each mine is compared with itself over time, so differences between mines, or mines opening and closing, cannot create a result. \\
+95\% range & The range the true value very likely sits in. If it includes 1\tm{} (or 0\%), there may be no real effect. \\
+Limit & The most injuries luck alone would explain at a mine, given its hours and record. Crossing it means a chance below 1 in 1,000. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Approach}
+
+The six files were loaded into a DuckDB database with Python, cleaned with logged rules (Appendix~\ref{app:cleaning}) and joined into one row per mine and quarter. The raw files had problems common in public data, each handled in code (Table~\ref{tab:pipeline}).
+
+\begin{table}[htbp]
+\caption{Data problems and how they were handled.}\label{tab:pipeline}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}Y@{}}
+\toprule
+Problem & How it was handled \\
+\midrule
+Unescaped quote marks inside pipe-delimited fields & Read with quoting off, then the outer quote marks stripped \\
+Mixed encodings: Windows-1252 lines inside UTF-8 files & Converted line by line before loading (1,193 lines) \\
+Rows that cannot be parsed & Kept in a rejects table and checked against the file's line count (3 rows) \\
+The coal/metal flag disagrees between files & Coal mines defined once, from the hours file, and applied to every table. The per-file flag would have silently dropped 18,296 citations \\
+Hours reported for each part of a mine & Added up to one row per mine and quarter, the grain of every rate \\
+Contractor hours not reported by mine & Contractor injuries left out of mine injury rates \\
+Injuries in quarters with no hours on record & Counted and logged (12) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three principles run through the analysis. Rates use hours worked, so big and small mines can be compared. Where possible each mine is compared with itself, so a result cannot come from differences between mines. And every model that predicts is trained on earlier years and tested on later ones (usually 2023--25), so its score reflects how it would have done in practice. Appendix~\ref{app:methods} lists the method and script behind each section.
+
+% ============================================================================= part I
+\clearpage
+\part{Can safety data warn us before people get hurt?}
+
+\section{Does the total injury rate show serious risk?}
+
+\subsection{Across the industry}
+
+Between 2015--17 and 2023--25 the total injury rate fell by 11\%. Almost all of that fall was minor injuries (Table~\ref{tab:rates}, Figure~\ref{fig:rates}). The lost time injury rate barely moved, so lost time injuries rose from 64\% to 71\% of all injuries. 1.70 of the 1.85 point fall in the total rate (92\%) came from minor injuries.
+
+\begin{table}[htbp]
+\caption{Injury rates per million hours worked.}\label{tab:rates}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+ & 2015--17 & 2023--25 & Change \\
+\midrule
+Minor injuries & 6.11 & 4.41 & $-28\%$ \\
+Lost time injuries & 10.67 & 10.54 & $-1\%$ \\
+Serious injuries (deaths and permanent disabilities) & 0.25 & 0.20 & $-19\%$ \\
+All injuries & 16.79 & 14.94 & $-11\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The fall in serious injuries rests on 94 and 60 injuries, too few to be sure of.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rates_by_year}
+\caption{Injury rates by year and kind of injury.}\label{fig:rates}
+\end{figure}
+
+\subsection{Within the same mines}
+
+The coal industry changed a lot over these years, with many small surface mines closing. The trend was therefore also measured within each mine, using a Poisson regression with a separate level for every mine and hours worked as the exposure (Table~\ref{tab:trend}).
+
+\begin{table}[htbp]
+\caption{Change per year within the same mines.}\label{tab:trend}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+ & Estimate & 95\% range \\
+\midrule
+Minor injuries & $-4.3\%$ & $-5.9\%$ to $-2.6\%$ \\
+Lost time injuries & $+0.6\%$ & $-1.6\%$ to $+2.8\%$ \\
+Serious injuries & $-2.6\%$ & $-6.8\%$ to $+1.8\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Minor injuries fell about 4.9 percentage points a year faster than lost time injuries (95\% range 2.6 to 7.2). Serious injuries may be falling slowly, but with about 26 a year across the industry the data cannot tell that apart from no change. Year to year, the two kinds of injury barely move together either: in a year when a mine's minor injury rate was double its usual level, its lost time rate was only 1.8\% higher than usual ($-2.6\%$ to $+6.4\%$).
+
+The 57 largest mines worked at least a million hours in both 2015--17 and 2023--25. 41 of them cut their minor injury rate, but only 18 of those 41 also cut their lost time rate. Across the 57, the rank correlation between the two changes is 0.14, close to none.
+
+\subsection{What injures is not what kills}
+
+Grouping causes by the energy involved shows why the total rate says little about deaths (Table~\ref{tab:energy}). Most of the injuries that move the total rate come from causes that almost never kill.
+
+\begin{table}[htbp]
+\caption{Injuries and deaths by kind of cause, 2015--2025.}\label{tab:energy}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Causes & Injuries & Deaths & Deaths or permanent disabilities \\
+\midrule
+High energy: powered haulage, machinery, roof and rib falls, electrical, falling materials, pressure vessels & 6,013 (32\%) & 87 of 96 & 190 of 287 \\
+Low energy: handling materials, slips and falls, hand tools, stepping on or striking objects & 12,619 (66\%) & 3 of 96 & 91 of 287 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Within the high-energy causes, the situation matters:
+\begin{itemize}
+\item \textbf{Machinery.} Injuries during maintenance or repair ended in death or permanent disability 3.7 times as often as other machinery injuries (11 of 109, against 55 of 2,038).
+\item \textbf{Powered haulage.} People on foot near vehicles were seriously hurt 1.7 times as often as the operators (36 of 758, against 27 of 941).
+\item \textbf{Falls of ground.} A rib or face fall was 6 times as likely to kill as a roof fall (14 deaths in 371 injuries, against 9 in 1,421).
+\end{itemize}
+
+\section{Minor reports that could have been serious}
+
+Every injury has a short written report, averaging 217 characters. Two text models were trained on 2015--22 reports and tested on 2023--25, using word and letter-group features (TF-IDF) and logistic regression.
+
+\textbf{Sorting reports by cause.} A classifier read each report and picked MSHA's cause category, out of 14. It matched MSHA's choice for 76.5\% of the 4,493 test reports, against 34.7\% for always guessing the most common cause. Its most frequent confusion, between machinery and handling materials, is between categories that often describe the same event.
+
+\textbf{Finding minor injuries that read like serious ones.} A second model learned how reports of deaths and permanent disabilities read. Words that give away the outcome, such as ``amputated'', ``fatal'' or ``surgery'', were removed first, so it had to judge from what happened. On 2023--25 it ranked real serious injuries well: the 5\% of reports it scored highest held 52\% of them (AUC 0.89).
+
+It then scored the 1,327 minor injuries from 2023--25. The 50 highest-scoring reports, and for comparison 50 picked at random, were read by hand against fixed rules: \emph{could have killed} (falling rock or roof; caught or struck by moving vehicles or machines; flooding or bad air; a sudden release of stored energy), \emph{could have caused permanent harm} (caught in powered machine parts or parts under load; a heavy part falling; high-pressure injection) and \emph{unlikely to be serious} (hand tools, handling by hand, slips, strains, dust in the eye).
+
+\begin{table}[htbp]
+\caption{Hand check of minor injury reports, 2023--25.}\label{tab:hand}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+ & Could have killed & Permanent harm & Unlikely to be serious \\
+\midrule
+The 50 the model ranked highest & 16 & 14 & 20 \\
+50 picked at random & 8 & 9 & 33 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Some of the flagged reports, each recorded as a minor injury:
+\begin{itemize}
+\item ``A rock fell between the atrs and left side boom and smashed the left pinky finger.'' (no days lost)
+\item ``\ldots the scoop operator didn't see employee and began to pull the ram in catching EE's fingers in between the ram and scoop bucket.''
+\item ``An unplanned inundation occurred when the CM intersected abandoned mine workings \ldots{} Employee went to aid the fallen miner operator and passed out.'' (two workers passed out; both recorded as minor)
+\item ``\ldots pin turned striking EE's hand causing EE to lose tip of left pointer finger'' (recorded as no days away, although it was an amputation)
+\end{itemize}
+
+The model has a blind spot. It learned mostly from finger amputations, so it ranks pinched fingers highly and misses falls of rock. All 8 potentially fatal reports in the random 50 were falls of rock or roof that the model ranked outside its top 50, and MSHA coded half of them as machinery or haulage rather than roof falls. A simple rule that flags any report mentioning falling rock or roof would catch them where the cause code does not.
+
+In this data, then, a falling injury rate is not evidence that serious risk is falling. Minor reports do contain useful warnings, which is the idea behind tracking serious injury and fatality (SIF) potential alongside the total rate.
+
+\section{Real change or a bad quarter?}
+
+\subsection{Limits for each mine}
+
+A small site can go from no injuries to two by bad luck. To separate real change from normal swings, every mine gets a limit for every quarter: the most injuries luck alone would explain.
+
+\begin{itemize}
+\item A mine's \textbf{normal rate} is its injury rate over the previous two years, pulled towards the average for its type (underground, surface or facility). A big mine keeps its own rate; a small mine with little history is pulled towards its type's average. The strength of that pull was estimated from how much mines of the same type really differ (an empirical Bayes, Gamma-Poisson model).
+\item The \textbf{limit} allows for chance, and for not knowing a small mine's true rate exactly (a negative binomial distribution). A period is \textbf{above the limit} when that many injuries would happen by luck less than 1 time in 1,000.
+\item A quarter \textbf{looked worse} when it had at least 2 injuries and a rate at least 50\% above the mine's own rate over the previous two years: the kind of rise a manager would notice.
+\end{itemize}
+
+The limits behave as they should. Over 23,952 mine-quarters from 2017 to 2025, 0.08\% crossed the 1 in 1,000 line, about what luck alone predicts.
+
+\subsection{What happened next}
+
+The real test of a limit is what happens afterwards. If a bad period was only luck, the mine should go back to normal; if it was a real change, the mine should stay worse (Table~\ref{tab:next}, Figure~\ref{fig:next}).
+
+\begin{table}[htbp]
+\caption{Injury rates against each mine's normal rate, in a bad period and over the next 12 months.}\label{tab:next}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+ & Periods & In the bad period & Next 12 months (95\% range) \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Judged on one quarter}} \\
+Looked worse, inside the limit & 1,127 & 2.3\tm & 1.2\tm{} (1.17--1.22) \\
+Above the limit & 20 & 6.1\tm & 1.2\tm{} (0.98--1.47) \\
+\multicolumn{4}{@{}l}{\textit{Judged on 12 months}} \\
+Looked worse, inside the limit & 555 & 2.1\tm & 1.4\tm{} (1.35--1.47) \\
+Above the limit & 12 & 3.6\tm & 1.9\tm{} (1.51--2.37) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{limits_next_year}
+\caption{What happened in the 12 months after a period that looked worse.}\label{fig:next}
+\end{figure}
+
+One quarter says little. Since 2017, 1,258 quarters looked clearly worse and 1,238 of them (98\%) were inside the limit. Even the 20 quarters above it fell back to 1.2 times normal: most spikes were single events. Twelve months says more. Mine-years above the limit stayed at 1.9 times normal the next year.
+
+\subsection{Compared with similar mines}
+
+A mine that has been bad for years has a high normal rate, so it never trips its own limit. A second view compares each mine with the average for its type in the same year (Figure~\ref{fig:funnel}). In 2025, 159 of 566 mines had a rate above their type's average, but only 7 were above it by more than luck explains (Table~\ref{tab:peer}). All 7 are large underground mines.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{funnel_2025}
+\caption{Each mine's 2025 injury rate against the average for its type, with the range luck explains.}\label{fig:funnel}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Mines above their type's average by more than luck explains, 2025.}\label{tab:peer}
+\small
+\begin{tabularx}{\linewidth}{@{}Ylrrr@{}}
+\toprule
+Mine & State & Injuries & Expected for type and hours & Ratio \\
+\midrule
+Mach \#1 Mine & IL & 47 & 12.6 & 3.7\tm \\
+Marshall County Mine & WV & 148 & 43.5 & 3.4\tm \\
+Henderson County Mine & KY & 31 & 10.9 & 2.8\tm \\
+Oak Grove Mine & AL & 52 & 23.6 & 2.2\tm \\
+Prairie Eagle-Underground & IL & 26 & 12.4 & 2.1\tm \\
+Marion County Mine & WV & 51 & 26.8 & 1.9\tm \\
+River View Mine & KY & 56 & 31.0 & 1.8\tm \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Reacting to every bad quarter would mean chasing noise about 49 times in 50. A 12-month rate above the limit is a much better trigger, and the comparison with similar mines finds the ones that are always high.
+
+\section{What comes before injuries?}\label{sec:signs}
+
+\subsection{Hazards found by inspectors}
+
+Across all mines, the link between hazards found and later injuries looks strong. Mine-quarters where inspectors found more than 10 serious hazards had 3.2 times the injury rate the next quarter of those with none. But 90\% of those hours were at underground mines, which have both more hazards cited and more injuries, so the comparison mixes up the hazard with the type of mine.
+
+A negative binomial regression of next quarter's injuries was therefore built up one allowance at a time, on 25,925 mine-quarters at the 918 mines with at least one injury (Table~\ref{tab:link}).
+
+\begin{table}[htbp]
+\caption{Injuries next quarter per doubling of serious hazards found, as allowances are added.}\label{tab:link}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Model & Estimate & 95\% range \\
+\midrule
+1. No allowances & 1.24\tm & 1.20--1.28 \\
+2. + mine type and the quarter & 1.11\tm & 1.07--1.16 \\
+3. + each mine compared with itself & 1.04\tm & 1.01--1.06 \\
+\textbf{4. + inspector hours (main model)} & \textbf{1.03\tm} & \textbf{1.01--1.06} \\
+5. + this quarter's injuries & 1.02\tm & 0.99--1.04 \\
+6. Main model, underground mines only & 1.01\tm & 0.98--1.04 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the main model, a quarter with more than 10 serious hazards was followed by 1.19 times the injuries of the same mine's quarters with none (1.08--1.31). The link is real but small, it shrinks once this quarter's injuries are allowed for, and it disappears for underground mines. It is a link, not proof of cause: every citation comes with a deadline to fix the problem, and if fixing works it removes the very risk that would otherwise show up as injuries. A small link does not mean finding hazards is useless. It does mean the count of hazards found is a poor early warning on its own.
+
+\subsection{Every warning sign at once}
+
+Everything known at the end of a quarter was then tested as a warning sign for the next, in seven groups: the mine's own injury record, accidents in which nobody was hurt (the closest this data gets to near misses), what inspectors found, inspection effort, size and operations, mine conditions, and time of year.
+
+\textbf{Forecast.} A LightGBM model of next quarter's injury rate was trained on 2016--22 and tested on 2023--25. Measured as the share of differences between mines explained beyond the average for their type, the full model explained 24.9\%, and the mine's own smoothed injury record alone 24.6\%. Leaving out the injury record cost the forecast about a third of its edge; leaving out what inspectors found, or inspection effort, cost nothing (Figure~\ref{fig:groups}). Among mines with at least 20,000 hours a quarter, the top tenth by forecast rate had 2.4 times the average injury rate the next quarter.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{signs_groups}
+\caption{How much of the forecast's edge is lost when each group of warning signs is left out.}\label{fig:groups}
+\end{figure}
+
+\textbf{Same mine over time.} For each sign, a regression asked whether a mine had more injuries after quarters with that sign than in its other quarters, allowing for inspector hours and the current quarter's injuries (23,124 mine-quarters at 842 mines). Two signs came before more injuries: a visit after a miner's complaint (1.08\tm, 1.02--1.14) and an accident in which nobody was hurt (1.05\tm, 1.00--1.11). Serious hazards, hazards that could be fatal, high negligence, stronger orders and repeat breaches showed no clear link (Figure~\ref{fig:signs}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{signs_same_mine}
+\caption{Injuries next quarter after a quarter with each sign, compared with the same mine's other quarters.}\label{fig:signs}
+\end{figure}
+
+Where injuries will happen next is best predicted by where they happened before. Workers' complaints and accidents without injury are the two signals worth watching beyond the injury record. Hazards found should be treated as things to fix, not as a forecast.
+
+\section{Which mines to check first}
+
+Three ways of ranking mines by expected injuries next quarter were trained on 2016--22 and tested on 2023--25 (9,581 mine-quarters, about 800 mines a quarter): a simple rule (the mine's injury rate over the last 12 months times its hours this quarter), a negative binomial regression of 10 measures, and a LightGBM model of 17 measures.
+
+\begin{table}[htbp]
+\caption{Share of next quarter's injuries at the top tenth of mines, 2023--25.}\label{tab:watch}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Approach & Share of injuries & Range over 12 test quarters \\
+\midrule
+Simple rule & 74.2\% & 71--77\% \\
+Regression & 75.9\% & 72--80\% \\
+LightGBM & 75.8\% & 72--79\% \\
+Biggest mines first (hours only) & 71.9\% & 67--78\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{watch_list_capture}
+\caption{Share of next quarter's injuries caught by each watch list.}\label{fig:watch}
+\end{figure}
+
+The regression beat the simple rule in all 12 test quarters, but by only 1.7 points on average (0.9--2.4). Most of any list's success comes from size: checking the biggest mines first already catches 72\%. The simple rule still finds riskier mines, not only bigger ones: among mines with at least 10 workers, its top tenth had 2.6 times the average injury rate the next quarter, against 1.2 times for ranking by size. It is easier to explain and check, so it is the one to use.
+
+\begin{table}[H]
+\caption{The watch list for the first quarter of 2026 (simple rule).}\label{tab:list}
+\small
+\begin{tabularx}{\linewidth}{@{}rYlrrl@{}}
+\toprule
+ & Mine & State & Injuries & Expected & Rule cited most \\
+ & & & (12 months) & (next quarter) & in 2025 \\
+\midrule
+1 & Marshall County Mine & WV & 148 & 36.9 & 75.400 coal dust \\
+2 & Oak Grove Mine & AL & 52 & 12.9 & 75.400 coal dust \\
+3 & Marion County Mine & WV & 51 & 12.7 & 75.202(a) roof and ribs \\
+4 & Henderson County Mine & KY & 31 & 11.4 & 75.517 power cables \\
+5 & River View Mine & KY & 56 & 10.4 & 75.517 power cables \\
+6 & Mach \#1 Mine & IL & 47 & 10.2 & 75.400 coal dust \\
+7 & Harrison County Mine & WV & 37 & 9.0 & 75.400 coal dust \\
+8 & Ohio County Mine & WV & 35 & 8.9 & 75.400 coal dust \\
+9 & Oaktown Fuels Mine No.~1 & IN & 28 & 7.0 & 75.400 coal dust \\
+10 & Prairie Eagle-Underground & IL & 26 & 6.5 & 75.503 face equipment \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All 15 mines at the top of the list are underground. Handling materials was the most common cause of injury at every one of them (30--44\% of their injuries in 2023--25), and 75.400, coal dust and loose coal left to build up, was the rule cited most at 9 of the 15. A mine's own mix of injury causes did not predict its next year better than its type's usual mix: for 1,126 injuries in 2025 at 87 mines, the mine's two most common causes in 2022--24 covered 54\% of them, and its type's two most common 53\%. The watch list says where to look; the kind of injury to expect is much the same everywhere.
+
+% ============================================================================= part II
+\clearpage
+\part{Which safety checks work?}
+
+\section{What different visits find}
+
+\begin{table}[htbp]
+\caption{What each kind of visit found, 2015--2025.}\label{tab:visits}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Kind of visit & Visits & Found a serious hazard & Serious hazards per 10 inspector hours \\
+\midrule
+After a written complaint & 2,129 & 17\% & 0.40 \\
+After a spoken complaint & 4,884 & 16\% & 0.41 \\
+Other spot check & 12,686 & 10\% & 0.26 \\
+Methane spot check & 41,842 & 11\% & 0.22 \\
+Full inspection & 32,413 & 38\% & 0.21 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Full inspections find something most often because they are long: they took 84\% of all inspector hours. Per hour on site, visits after a miner's complaint found serious hazards at about twice the rate of full inspections and methane spot checks, and 1.6 times the rate of other spot checks (Table~\ref{tab:visits}, Figure~\ref{fig:visits}). Even so, 61\% of complaint visits wrote no citation at all, and Section~\ref{sec:signs} showed that a quarter with a complaint visit came before 1.08 times the usual injuries. A complaint that finds nothing on the day is still a signal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{visit_finds}
+\caption{What different kinds of visit find, in total and per inspector hour.}\label{fig:visits}
+\end{figure}
+
+\section{Do injuries fall after a visit?}
+
+Each visit was compared with the same mine's own injury rate 9 to 12 weeks before it, using exact dates and a conditional Poisson model with a level per visit (Table~\ref{tab:before}, Figure~\ref{fig:before}).
+
+\begin{table}[htbp]
+\caption{Injury rate around a visit, against the same mine 9 to 12 weeks before (95\% range).}\label{tab:before}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Weeks & After a complaint & Full inspection, surface \\
+ & (6,650 visits, 409 mines) & (14,201 inspections, 482 mines) \\
+\midrule
+5--8 weeks before & 1.00\tm{} (0.98--1.02) & 0.89\tm{} (0.75--1.05) \\
+1--4 weeks before & 1.05\tm{} (1.00--1.09) & 1.12\tm{} (0.96--1.30) \\
+During the inspection & & 1.00\tm{} (0.87--1.15) \\
+1--4 weeks after & 1.04\tm{} (1.01--1.07) & 0.94\tm{} (0.79--1.12) \\
+5--8 weeks after & 1.03\tm{} (0.99--1.07) & 0.92\tm{} (0.79--1.08) \\
+9--12 weeks after & 1.03\tm{} (0.99--1.07) & 1.07\tm{} (0.91--1.25) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{before_after}
+\caption{Injuries before and after a visit, against the same mine three months earlier.}\label{fig:before}
+\end{figure}
+
+Complaints came when injuries were running slightly high, and the rate stayed slightly high in the month after the visit. Full inspections at surface mines and plants, which take a median of 16 days and happen about twice a year, were followed by no clear change. Underground mines are inspected almost continuously, so they have no clean before and after.
+
+\section{Does citing a kind of hazard prevent that kind of injury?}
+
+For each kind of injury, a negative binomial regression asked whether a mine had fewer or more of that injury in the quarter after more citations of the matching hazard, compared with itself and allowing for inspector hours and every other kind of citation (Table~\ref{tab:match}).
+
+\begin{table}[htbp]
+\caption{Injuries next quarter per doubling of matching citations this quarter.}\label{tab:match}
+\small
+\begin{tabularx}{\linewidth}{@{}YYr@{}}
+\toprule
+Injury next quarter & Matching citations & Estimate (95\% range) \\
+\midrule
+Roof and rib falls & Roof and ground control & 0.94\tm{} (0.88--1.01) \\
+Powered haulage & Haulage & 0.98\tm{} (0.92--1.06) \\
+Machinery & Machinery and guarding & 0.97\tm{} (0.89--1.04) \\
+Fires, ignitions and floods & Coal dust and fire & 0.95\tm{} (0.82--1.10) \\
+Fires, ignitions and floods & Ventilation & 0.93\tm{} (0.78--1.11) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+None of the matching pairs showed a clear link either way. Slips and handling injuries, used as a comparison because no kind of citation targets them, behaved the same way. Of all 42 pairs of injury and citation, 4 crossed the 95\% line, none of them matching pairs, which is close to what chance gives when testing so many. At the level of a quarter, the count of citations of a kind does not show up in injuries of that kind.
+
+\section{Which follow-up stops a repeat injury?}
+
+Each roof fall, haulage and machinery injury from 2016 to mid-2025 (4,752 injuries at 546 mines) was paired with what inspectors did at the mine in the 30 days after it. Repeat injuries of the same kind were then counted over the following six months, against hours worked. Injuries at the same mine were compared with each other, allowing for the mine's same-kind injuries in the year before, whether the first injury cost time off work, the year, and inspector hours. As a check, the same models were run on all other kinds of injury: a follow-up that works on its target hazard should cut matching injuries, not others.
+
+\begin{table}[htbp]
+\caption{Repeat injuries in the six months after a roof fall, by follow-up.}\label{tab:roof}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Follow-up within 30 days & Share of roof falls & Repeat roof falls & Other injuries \\
+\midrule
+Cited a roof control hazard & 76\% & \textbf{0.86\tm{} (0.76--0.98)} & 0.98\tm{} (0.91--1.05) \\
+Roof control technical investigation & 14\% & \textbf{0.92\tm{} (0.84--0.99)} & 1.05\tm{} (0.98--1.12) \\
+Cited a serious roof control hazard & 51\% & 0.99\tm{} (0.91--1.09) & 1.00\tm{} (0.95--1.04) \\
+Accident investigation & 33\% & 0.92\tm{} (0.82--1.05) & 0.97\tm{} (0.92--1.02) \\
+Stronger order & 13\% & 0.98\tm{} (0.79--1.20) & 1.01\tm{} (0.94--1.08) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{follow_up}
+\caption{Same-kind injuries in the six months after an injury, by follow-up, against injuries at the same mine without it.}\label{fig:follow}
+\end{figure}
+
+Roof control follow-up came before 14\% fewer repeat roof falls, and a roof control technical investigation before 8\% fewer, with no change in other injuries: the pattern expected of a follow-up that works on its target hazard (Table~\ref{tab:roof}, Figure~\ref{fig:follow}). After haulage injuries (1,416) and machinery injuries (1,821), no follow-up showed a clear effect; citing the matching hazard gave 0.95\tm{} (0.79--1.15) and 1.02\tm{} (0.87--1.20).
+
+The raw numbers point the other way. Roof falls followed by a roof control citation had more repeats per million hours (3.7 against 3.5), because inspectors cite where the problem is worst. Comparing injuries within the same mine removes that.
+
+\section{Which fixes do not stick?}
+
+Every citation has a deadline to fix the problem. Of 384,408 violations fixed by the end of 2024, 67\% were followed by the same rule broken again at the same mine within a year (Figure~\ref{fig:fixes}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fixes_came_back}
+\caption{Share of fixes followed by the same rule broken again at the same mine within a year.}\label{fig:fixes}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Some rules nearly always come back.} Coal dust and loose coal left to build up (75.400), cited 34,947 times, came back 98\% of the time; the ventilation plan (75.370(a)(1)) 97\%; roof or ribs not supported (75.202(a)) 96\%. By kind of hazard, roof and ground came back most (85\%). For conditions like coal dust that return with mining, coming back is partly expected; the point is that a same-day clean-up does not change the rate.
+\item \textbf{History is the strongest sign.} Where the same rule had not been broken at the mine in the year before, 31\% came back. Where it had been broken 10 or more times, 99\% did.
+\item \textbf{Slow fixes came back least.} Fixes made the same day came back 67\% of the time, and fixes that took over 30 days 37\%. Longer fixes are more often lasting changes than clean-ups. This is a pattern, not a test.
+\end{itemize}
+
+\textbf{Predicting which first-time fixes fail.} Among violations with no repeat of the same rule at the mine in the year before, 30\% still came back. Trained on 2015--21 and tested on 2022--24 (33,323 fixes), ranking them by how often their rule had come back before worked well: 67\% of the tenth it ranked highest came back, against 30\% overall (AUC 0.73). LightGBM, with every detail of the violation and the mine, did about as well (70\%, AUC 0.73).
+
+The checks that show results are the targeted ones. Complaint visits find the most per hour, and roof control follow-up after a roof fall is the one follow-up linked to fewer repeats. Routine citing, counted in bulk, does not show up in later injuries, and two thirds of fixes do not last a year. A check is better judged by whether the problem stays fixed than by how many citations it writes.
+
+% ============================================================================= recommendations
+\section{Recommendations}
+
+\subsection*{1. Track serious-injury potential, not only the total injury rate}
+Report serious injury and fatality (SIF) potential next to the total injury rate. Screen minor reports with the text model, together with a rule that flags every report mentioning falling rock or roof. \emph{Evidence:} minor injuries fell 28\% while lost time injuries stayed flat; the model's top 50 minor reports had serious potential 30 times, against 17 for a random 50.
+
+\subsection*{2. Send checks where the risk is, and where workers point}
+Start each quarter with the watch list. Treat a miner's complaint as a priority, and keep it open if the first visit finds nothing. \emph{Evidence:} the top tenth of the watch list held 74\% of next quarter's injuries; complaint visits found serious hazards at twice the rate per hour of full inspections, and came before 1.08 times the usual injuries even though 61\% wrote nothing.
+
+\subsection*{3. Fix the cause, not the symptom}
+Judge a check by whether the problem stays fixed. Give rules that keep coming back an engineering fix and a re-check, not another clean-up, and use each rule's track record to pick which fixes to re-check. \emph{Evidence:} 67\% of fixes were followed by the same problem within a year, and 99\% where the rule had been broken 10 or more times; roof control follow-up after a roof fall came before 14\% fewer repeats.
+
+\subsection*{4. Put controls on what kills}
+Lock out equipment before repairs, keep people on foot apart from moving vehicles, and support ribs as well as roofs. \emph{Evidence:} high-energy causes accounted for 87 of 96 deaths; machinery maintenance ended in death or permanent disability 3.7 times as often as other machinery work, people on foot near vehicles 1.7 times as often as operators, and rib falls were 6 times as deadly per injury as roof falls.
+
+\subsection*{5. Judge sites over 12 months, and audit how they record injuries}
+Escalate a site when its 12-month rate crosses its limit, not after one bad quarter, and compare sites only after checking how they classify injuries. \emph{Evidence:} 1,238 of the 1,258 quarters that looked worse were normal swings, while mine-years above the 12-month limit stayed at 1.9 times normal; among the 73 underground mines with at least 50 injuries, the share recorded as minor ranged from 5\% to 80\%.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{These are US coal mines.} The patterns are a guide for other high-hazard industries, not a measurement of them.
+\item \textbf{No near misses.} MSHA records events where someone was hurt and certain accidents. Hazards found by inspectors stand in for hazards reported by workers, and they reflect where and how hard inspectors looked.
+\item \textbf{What counts as minor depends on the mine.} At Marshall County Mine in 2023--25, lost time injuries outnumbered minor ones about 19 to 1, against about 2.4 to 1 across the industry. Recording practice affects every comparison of total injury rates.
+\item \textbf{Contractors are left out of injury rates}, because their hours are reported per company, not per mine.
+\item \textbf{Links, not causes.} The models compare like with like as far as the data allows, but cannot prove that one thing causes another. Before and after comparisons cannot rule out other changes at the mine at the same time.
+\item \textbf{Small groups.} Some comparisons rest on few serious injuries, such as 11 in 109 machinery maintenance injuries, and their ranges are wide.
+\item \textbf{``Came back'' includes conditions that return naturally}, such as coal dust building up during mining.
+\item \textbf{The hand check is a first read} by the analyst against written rules, not a review by a mine safety professional.
+\item \textbf{Reports are short}, 217 characters on average and 387 at most, which limits what any text model can learn.
+\end{itemize}
+
+% ============================================================================= appendices
+\clearpage
+\appendix
+
+\section{Methods and code}\label{app:methods}
+
+Every number in this report comes from the scripts in the project repository. Each script saves its charts to \texttt{reports/figures/} and its numbers to \texttt{reports/results/}.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}Y@{}}
+\toprule
+Section & Script & Method \\
+\midrule
+Data & \texttt{download.py}, \texttt{load.py}, \texttt{clean.py} & DuckDB; every cleaning rule logged with row counts \\
+2. Injury rates & \texttt{severity.py} & Exact Poisson 95\% ranges; Poisson regression with a level per mine, hours as exposure, errors clustered by mine \\
+2. Causes & \texttt{export.py} & Counts and rates from the injury table, saved to \texttt{key\_numbers.csv} \\
+3. Written reports & \texttt{text\_models.py} & TF-IDF features and logistic regression; outcome words removed for the serious-potential model \\
+4. Limits & \texttt{limits.py} & Gamma-Poisson (empirical Bayes) normal rate; negative binomial limits at 1 in 1,000; funnel limits \\
+5. Hazards found & \texttt{watch\_list.py} & Negative binomial regression with mine and quarter levels, errors clustered by mine \\
+5. Warning signs & \texttt{warning\_signs.py} & LightGBM (Poisson objective) with groups left out in turn; SHAP; negative binomial regression per sign \\
+6. Watch list & \texttt{watch\_list.py}, \texttt{mine\_profiles.py} & Simple rule, regression and LightGBM, trained on 2016--22 and tested on 2023--25 \\
+7--9. Visits & \texttt{visits.py} & Conditional Poisson models with a level per visit; negative binomial regression per kind of injury \\
+10. Follow-up & \texttt{follow\_up.py} & Conditional Poisson model with a level per mine; other injuries as a check \\
+11. Fixes & \texttt{fixes.py} & Rule history against LightGBM, trained on 2015--21 and tested on 2022--24; SHAP \\
+Dashboard & \texttt{export.py} & Tables for the Power BI report, in a star schema \\
+\bottomrule
+\end{tabularx}
+}
+
+Standard errors are clustered by mine throughout, so that repeated observations of the same mine are not treated as independent. Models that predict are always trained on earlier years and tested on later ones.
+
+\clearpage
+\section{Data cleaning log}\label{app:cleaning}
+
+Written by \texttt{clean.py}. Every rule, with rows before and after.
+
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.33\linewidth}rrY@{}}
+\toprule
+Table & Step & Rows in & Rows out & Note \\
+\midrule
+raw\_accidents & Load Accidents.txt & 276,259 & 276,259 & 92 lines converted from Windows-1252 \\
+raw\_violations & Load Violations.txt & 3,119,666 & 3,119,666 & 236 lines converted \\
+raw\_inspections & Load Inspections.txt & 1,167,493 & 1,167,493 & 71 lines converted \\
+raw\_mine\_hours & Load MinesProdQuarterly.txt & 2,784,728 & 2,784,728 & 418 lines converted \\
+raw\_contractor\_hours & Load ContractorProdQuarterly.txt & 1,373,586 & 1,373,583 & 220 lines converted; 3 unreadable rows kept in a rejects table \\
+raw\_mines & Load Mines.txt & 92,153 & 92,153 & 156 lines converted \\
+\midrule
+mine\_hours & Keep coal mines & 2,784,728 & 346,006 & \\
+mine\_hours & Keep 2015 to 2025 & 346,006 & 97,813 & \\
+mine\_hours & Drop missing or negative hours & 97,813 & 97,813 & \\
+mine\_hours & Add up parts of each mine & 97,813 & 56,227 & One row per mine and quarter \\
+mine\_hours & Drop quarters with no hours & 56,227 & 42,400 & No work, no injury rate \\
+accidents & Keep coal mines & 276,259 & 99,568 & Matched by mine number, not the file's own flag \\
+accidents & Keep 2015 to 2025 & 99,568 & 27,581 & \\
+accidents & Keep mine employees & 27,581 & 25,012 & Contractor hours are not reported by mine \\
+accidents & Keep injuries (codes 01 to 06) & 25,012 & 19,048 & Drops no-injury accidents, illnesses and first aid \\
+violations & Keep coal mines & 3,119,666 & 1,203,265 & Matched by mine number \\
+violations & Keep 2015 to 2025 & 1,203,265 & 426,841 & \\
+inspections & Keep coal mines & 1,167,493 & 319,744 & Matched by mine number \\
+inspections & Keep 2015 to 2025 & 319,744 & 121,429 & \\
+mines & Keep coal mines & 92,153 & 2,432 & \\
+mine\_quarter & Join hours, injuries, hazards and inspections & 42,400 & 42,400 & The analysis table \\
+\midrule
+accidents & Check: dates that could not be read & 0 & & \\
+accidents & Check: injuries in quarters with no hours & 12 & & Cannot count towards a rate \\
+\bottomrule
+\end{tabularx}
+}
+
+\end{document}

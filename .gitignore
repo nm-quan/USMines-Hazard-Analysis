@@ -1,1 +1,21 @@
+# Data: downloaded and rebuilt by the scripts in src/
 data/
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Markdown notes and guides stay local; the README and reports/report.pdf are the public write-up
+*.md
+!README.md
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+

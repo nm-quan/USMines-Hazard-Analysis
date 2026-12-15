@@ -1,0 +1,171 @@
+{
+  "prior_strength_injuries": 2.2391624052015655,
+  "alarm_level": 0.001,
+  "history_quarters": 8,
+  "min_quarter_hours": 2000,
+  "min_year_hours": 10000,
+  "quarters": {
+    "calibration": {
+      "share_beyond_0.05": 0.022044088176352707,
+      "share_beyond_0.01": 0.005218770875083501,
+      "share_beyond_0.001": 0.0008350033400133601
+    },
+    "swings_2023_2025": {
+      "periods": 7502,
+      "looked_worse": 345,
+      "looked_worse_within_limit": 342,
+      "looked_worse_above_limit": 3,
+      "above_limit_total": 3,
+      "share_normal_swings": 0.991304347826087
+    },
+    "swings_2017_2025": {
+      "periods": 23952,
+      "looked_worse": 1258,
+      "looked_worse_within_limit": 1238,
+      "looked_worse_above_limit": 20,
+      "above_limit_total": 20,
+      "share_normal_swings": 0.9841017488076311
+    },
+    "what_happened_next": [
+      {
+        "group": "All periods",
+        "periods": 21254,
+        "ratio_in_period": 0.988,
+        "ratio_next_year": 0.979,
+        "ratio_next_year_lo": 0.971,
+        "ratio_next_year_hi": 0.988
+      },
+      {
+        "group": "Looked worse, inside the limit",
+        "periods": 1127,
+        "ratio_in_period": 2.339,
+        "ratio_next_year": 1.195,
+        "ratio_next_year_lo": 1.17,
+        "ratio_next_year_hi": 1.221
+      },
+      {
+        "group": "Above the limit",
+        "periods": 20,
+        "ratio_in_period": 6.064,
+        "ratio_next_year": 1.206,
+        "ratio_next_year_lo": 0.979,
+        "ratio_next_year_hi": 1.47
+      }
+    ]
+  },
+  "years": {
+    "calibration": {
+      "share_beyond_0.05": 0.03407735559720566,
+      "share_beyond_0.01": 0.011756687681035952,
+      "share_beyond_0.001": 0.002215028113818368
+    },
+    "swings_2023_2025": {
+      "periods": 1824,
+      "looked_worse": 191,
+      "looked_worse_within_limit": 190,
+      "looked_worse_above_limit": 1,
+      "above_limit_total": 1,
+      "share_normal_swings": 0.9947643979057592
+    },
+    "swings_2017_2025": {
+      "periods": 5869,
+      "looked_worse": 644,
+      "looked_worse_within_limit": 631,
+      "looked_worse_above_limit": 13,
+      "above_limit_total": 13,
+      "share_normal_swings": 0.9798136645962733
+    },
+    "what_happened_next": [
+      {
+        "group": "All periods",
+        "periods": 5053,
+        "ratio_in_period": 0.985,
+        "ratio_next_year": 0.968,
+        "ratio_next_year_lo": 0.952,
+        "ratio_next_year_hi": 0.986
+      },
+      {
+        "group": "Looked worse, inside the limit",
+        "periods": 555,
+        "ratio_in_period": 2.089,
+        "ratio_next_year": 1.407,
+        "ratio_next_year_lo": 1.347,
+        "ratio_next_year_hi": 1.469
+      },
+      {
+        "group": "Above the limit",
+        "periods": 12,
+        "ratio_in_period": 3.555,
+        "ratio_next_year": 1.903,
+        "ratio_next_year_lo": 1.509,
+        "ratio_next_year_hi": 2.368
+      }
+    ]
+  },
+  "mines_above_year_limit_2025": [],
+  "funnel": {
+    "year": 2025,
+    "mines": 566,
+    "above_average": 159,
+    "above_limit": 7,
+    "above_limit_mines": [
+      {
+        "mine_name": "Oak Grove Mine",
+        "state": "AL",
+        "mine_type": "Underground",
+        "injuries": 52,
+        "expected": 23.6,
+        "ratio": 2.2
+      },
+      {
+        "mine_name": "Mach #1 Mine",
+        "state": "IL",
+        "mine_type": "Underground",
+        "injuries": 47,
+        "expected": 12.63,
+        "ratio": 3.72
+      },
+      {
+        "mine_name": "Prairie Eagle-Underground",
+        "state": "IL",
+        "mine_type": "Underground",
+        "injuries": 26,
+        "expected": 12.44,
+        "ratio": 2.09
+      },
+      {
+        "mine_name": "Henderson County Mine",
+        "state": "KY",
+        "mine_type": "Underground",
+        "injuries": 31,
+        "expected": 10.91,
+        "ratio": 2.84
+      },
+      {
+        "mine_name": "RIVER VIEW MINE",
+        "state": "KY",
+        "mine_type": "Underground",
+        "injuries": 56,
+        "expected": 30.98,
+        "ratio": 1.81
+      },
+      {
+        "mine_name": "Marion County Mine",
+        "state": "WV",
+        "mine_type": "Underground",
+        "injuries": 51,
+        "expected": 26.78,
+        "ratio": 1.9
+      },
+      {
+        "mine_name": "MARSHALL COUNTY MINE",
+        "state": "WV",
+        "mine_type": "Underground",
+        "injuries": 148,
+        "expected": 43.46,
+        "ratio": 3.41
+      }
+    ]
+  },
+  "example_mine": "1103141"
+}

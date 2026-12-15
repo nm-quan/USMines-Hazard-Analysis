@@ -1,0 +1,19 @@
+{
+  "model's top 50": {
+    "could have caused permanent harm": 14,
+    "could have killed": 16,
+    "unlikely to be serious": 20
+  },
+  "random 50": {
+    "could have caused permanent harm": 9,
+    "could have killed": 8,
+    "unlikely to be serious": 33
+  },
+  "rules": {
+    "could have killed": "falling rock or roof; a person caught or struck by moving vehicles or machines; flooding or bad air; sudden release of stored energy",
+    "could have caused permanent harm": "caught in or between powered machine parts or parts under load; a heavy part falling; high-pressure injection",
+    "unlikely to be serious": "hand tools, knives, handling objects by hand, slips and trips, strains, dust in the eye"
+  },
+  "random_sample": "50 minor injuries from 2023-2025 outside the top 50, chosen by hash(document_no || 'seed2025')",
+  "note": "First read by the analyst, following the rules above. To be confirmed by someone with mine safety experience."
+}

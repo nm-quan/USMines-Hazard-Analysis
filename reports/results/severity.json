@@ -1,0 +1,305 @@
+{
+  "rates_by_year": [
+    {
+      "year": 2015,
+      "hours": 146026535.0,
+      "minor_injuries": 888,
+      "lost_time_injuries": 1519,
+      "serious_injuries": 40,
+      "minor_injuries_rate": 6.0811,
+      "minor_injuries_lo": 5.6876,
+      "minor_injuries_hi": 6.4946,
+      "lost_time_injuries_rate": 10.4022,
+      "lost_time_injuries_lo": 9.8856,
+      "lost_time_injuries_hi": 10.9388,
+      "serious_injuries_rate": 0.2739,
+      "serious_injuries_lo": 0.1957,
+      "serious_injuries_hi": 0.373
+    },
+    {
+      "year": 2016,
+      "hours": 112918460.0,
+      "minor_injuries": 646,
+      "lost_time_injuries": 1189,
+      "serious_injuries": 20,
+      "minor_injuries_rate": 5.7209,
+      "minor_injuries_lo": 5.2882,
+      "minor_injuries_hi": 6.1796,
+      "lost_time_injuries_rate": 10.5297,
+      "lost_time_injuries_lo": 9.9396,
+      "lost_time_injuries_hi": 11.1457,
+      "serious_injuries_rate": 0.1771,
+      "serious_injuries_lo": 0.1082,
+      "serious_injuries_hi": 0.2735
+    },
+    {
+      "year": 2017,
+      "hours": 121166288.0,
+      "minor_injuries": 790,
+      "lost_time_injuries": 1349,
+      "serious_injuries": 34,
+      "minor_injuries_rate": 6.52,
+      "minor_injuries_lo": 6.0732,
+      "minor_injuries_hi": 6.9909,
+      "lost_time_injuries_rate": 11.1335,
+      "lost_time_injuries_lo": 10.5472,
+      "lost_time_injuries_hi": 11.7438,
+      "serious_injuries_rate": 0.2806,
+      "serious_injuries_lo": 0.1943,
+      "serious_injuries_hi": 0.3921
+    },
+    {
+      "year": 2018,
+      "hours": 124155377.0,
+      "minor_injuries": 675,
+      "lost_time_injuries": 1266,
+      "serious_injuries": 32,
+      "minor_injuries_rate": 5.4367,
+      "minor_injuries_lo": 5.0343,
+      "minor_injuries_hi": 5.8628,
+      "lost_time_injuries_rate": 10.1969,
+      "lost_time_injuries_lo": 9.6429,
+      "lost_time_injuries_hi": 10.7745,
+      "serious_injuries_rate": 0.2577,
+      "serious_injuries_lo": 0.1763,
+      "serious_injuries_hi": 0.3639
+    },
+    {
+      "year": 2019,
+      "hours": 121347153.0,
+      "minor_injuries": 692,
+      "lost_time_injuries": 1234,
+      "serious_injuries": 33,
+      "minor_injuries_rate": 5.7026,
+      "minor_injuries_lo": 5.2856,
+      "minor_injuries_hi": 6.1438,
+      "lost_time_injuries_rate": 10.1692,
+      "lost_time_injuries_lo": 9.6096,
+      "lost_time_injuries_hi": 10.7528,
+      "serious_injuries_rate": 0.2719,
+      "serious_injuries_lo": 0.1872,
+      "serious_injuries_hi": 0.3819
+    },
+    {
+      "year": 2020,
+      "hours": 89471087.0,
+      "minor_injuries": 397,
+      "lost_time_injuries": 956,
+      "serious_injuries": 25,
+      "minor_injuries_rate": 4.4372,
+      "minor_injuries_lo": 4.0114,
+      "minor_injuries_hi": 4.8959,
+      "lost_time_injuries_rate": 10.685,
+      "lost_time_injuries_lo": 10.0183,
+      "lost_time_injuries_hi": 11.3844,
+      "serious_injuries_rate": 0.2794,
+      "serious_injuries_lo": 0.1808,
+      "serious_injuries_hi": 0.4125
+    },
+    {
+      "year": 2021,
+      "hours": 88308044.0,
+      "minor_injuries": 417,
+      "lost_time_injuries": 978,
+      "serious_injuries": 24,
+      "minor_injuries_rate": 4.7221,
+      "minor_injuries_lo": 4.2797,
+      "minor_injuries_hi": 5.1978,
+      "lost_time_injuries_rate": 11.0749,
+      "lost_time_injuries_lo": 10.3916,
+      "lost_time_injuries_hi": 11.7913,
+      "serious_injuries_rate": 0.2718,
+      "serious_injuries_lo": 0.1741,
+      "serious_injuries_hi": 0.4044
+    },
+    {
+      "year": 2022,
+      "hours": 99664643.0,
+      "minor_injuries": 497,
+      "lost_time_injuries": 1055,
+      "serious_injuries": 18,
+      "minor_injuries_rate": 4.9867,
+      "minor_injuries_lo": 4.5579,
+      "minor_injuries_hi": 5.445,
+      "lost_time_injuries_rate": 10.5855,
+      "lost_time_injuries_lo": 9.9563,
+      "lost_time_injuries_hi": 11.244,
+      "serious_injuries_rate": 0.1806,
+      "serious_injuries_lo": 0.107,
+      "serious_injuries_hi": 0.2854
+    },
+    {
+      "year": 2023,
+      "hours": 104751780.0,
+      "minor_injuries": 477,
+      "lost_time_injuries": 1098,
+      "serious_injuries": 23,
+      "minor_injuries_rate": 4.5536,
+      "minor_injuries_lo": 4.1541,
+      "minor_injuries_hi": 4.9812,
+      "lost_time_injuries_rate": 10.4819,
+      "lost_time_injuries_lo": 9.871,
+      "lost_time_injuries_hi": 11.1207,
+      "serious_injuries_rate": 0.2196,
+      "serious_injuries_lo": 0.1392,
+      "serious_injuries_hi": 0.3295
+    },
+    {
+      "year": 2024,
+      "hours": 100733728.0,
+      "minor_injuries": 447,
+      "lost_time_injuries": 1044,
+      "serious_injuries": 17,
+      "minor_injuries_rate": 4.4374,
+      "minor_injuries_lo": 4.0356,
+      "minor_injuries_hi": 4.8685,
+      "lost_time_injuries_rate": 10.364,
+      "lost_time_injuries_lo": 9.7447,
+      "lost_time_injuries_hi": 11.0122,
+      "serious_injuries_rate": 0.1688,
+      "serious_injuries_lo": 0.0983,
+      "serious_injuries_hi": 0.2702
+    },
+    {
+      "year": 2025,
+      "hours": 94841894.0,
+      "minor_injuries": 400,
+      "lost_time_injuries": 1022,
+      "serious_injuries": 20,
+      "minor_injuries_rate": 4.2175,
+      "minor_injuries_lo": 3.8143,
+      "minor_injuries_hi": 4.6518,
+      "lost_time_injuries_rate": 10.7758,
+      "lost_time_injuries_lo": 10.1252,
+      "lost_time_injuries_hi": 11.4573,
+      "serious_injuries_rate": 0.2109,
+      "serious_injuries_lo": 0.1288,
+      "serious_injuries_hi": 0.3257
+    }
+  ],
+  "rate_2015_17_vs_2023_25": {
+    "minor_injuries": {
+      "early": 6.113998989080259,
+      "late": 4.408522136784574
+    },
+    "lost_time_injuries": {
+      "early": 10.673190145739504,
+      "late": 10.535169215095465
+    },
+    "serious_injuries": {
+      "early": 0.24729600041890892,
+      "late": 0.1997819699449203
+    }
+  },
+  "share_of_injuries_that_are_lost_time": {
+    "2015_2017": 0.6357937627331139,
+    "2023_2025": 0.7049910873440285
+  },
+  "trends": {
+    "minor_injuries": {
+      "all_mines_pooled": {
+        "pct_per_year": -3.8231939302179385,
+        "lo": -5.420312907817859,
+        "hi": -2.1991052183438553,
+        "p": 5.050063767258149e-06
+      },
+      "within_mine": {
+        "pct_per_year": -4.250202872924125,
+        "lo": -5.893630167151809,
+        "hi": -2.5780755738380123,
+        "p": 8.790174555401645e-07
+      },
+      "mines_in_within_model": 698,
+      "injuries": 6326
+    },
+    "lost_time_injuries": {
+      "all_mines_pooled": {
+        "pct_per_year": 0.08249697879068041,
+        "lo": -2.20025196976833,
+        "hi": 2.418527687958494,
+        "p": 0.9441530525959189
+      },
+      "within_mine": {
+        "pct_per_year": 0.5910106594119169,
+        "lo": -1.6028247733905099,
+        "hi": 2.833759223055088,
+        "p": 0.6004333162485311
+      },
+      "mines_in_within_model": 862,
+      "injuries": 12710
+    },
+    "serious_injuries": {
+      "all_mines_pooled": {
+        "pct_per_year": -2.6407885502090056,
+        "lo": -6.111987516158324,
+        "hi": 0.9587465253505068,
+        "p": 0.1484968529848812
+      },
+      "within_mine": {
+        "pct_per_year": -2.633203652109617,
+        "lo": -6.835199984102481,
+        "hi": 1.7583146148959061,
+        "p": 0.23578578228621738
+      },
+      "mines_in_within_model": 154,
+      "injuries": 286
+    }
+  },
+  "trend_difference_vs_minor": {
+    "lost_time_injuries": {
+      "minor_minus_other_pct_points_per_year": -4.932438712950064,
+      "lo": -7.247681012596035,
+      "hi": -2.617196413304081,
+      "p": 2.971711319525703e-05
+    },
+    "serious_injuries": {
+      "minor_minus_other_pct_points_per_year": -1.6746743328705884,
+      "lo": -6.2836601589618155,
+      "hi": 2.9343114932206396,
+      "p": 0.47636216399259945
+    }
+  },
+  "co_movement": {
+    "lost_time_injuries_mine_years_over_100000_hours": {
+      "pct_higher_when_minor_rate_doubles": 1.8081941922570621,
+      "lo": -2.602047175020894,
+      "hi": 6.4181340989139635,
+      "p": 0.42770315276069826,
+      "mine_years": 2298,
+      "mines": 406
+    },
+    "serious_injuries_mine_years_over_100000_hours": {
+      "pct_higher_when_minor_rate_doubles": -6.943787757817132,
+      "lo": -19.338640594886403,
+      "hi": 7.355723988867102,
+      "p": 0.32375102181615567,
+      "mine_years": 917,
+      "mines": 118
+    },
+    "lost_time_injuries_mine_years_over_1000000_hours": {
+      "pct_higher_when_minor_rate_doubles": 6.5792836272196675,
+      "lo": -2.4735053736881674,
+      "hi": 16.472387754893546,
+      "p": 0.159438345697687,
+      "mine_years": 200,
+      "mines": 31
+    },
+    "serious_injuries_mine_years_over_1000000_hours": {
+      "pct_higher_when_minor_rate_doubles": -27.263702293314395,
+      "lo": -47.19168406530927,
+      "hi": 0.18439161397545423,
+      "p": 0.051328576836149935,
+      "mine_years": 187,
+      "mines": 24
+    }
+  },
+  "large_mines_long_run": {
+    "mines": 57,
+    "minor_fell": 41,
+    "minor_fell_and_lost_time_fell": 18,
+    "minor_fell_and_lost_time_rose": 23,
+    "minor_rose_and_lost_time_rose": 11,
+    "minor_rose_and_lost_time_fell": 5,
+    "rank_correlation": 0.13682914182006742
+  }
+}

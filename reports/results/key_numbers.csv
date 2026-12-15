@@ -1,0 +1,24 @@
+page,label,value,display
+Overview,Injuries in 2025,1422.0,"1,422"
+Overview,Total injury rate 2025 (per million hours),14.993374130634717,15.0
+Overview,Lost time injury rate 2025 (per million hours),10.775828664914684,10.8
+Overview,Mines working in 2025,869.0,869
+Overview,Deaths 2015-2025,96.0,96
+Overview,Share of injuries at the 30 mines with most injuries,0.4258772851439378,43%
+Overview,Share of quarters that looked worse but were luck,0.9841017488076311,98%
+Injuries,Share of injuries from low-energy causes,0.6624842503149937,66%
+Injuries,Deaths from low-energy causes,3.0,3
+Injuries,Share of deaths from high-energy causes,0.90625,91%
+Injuries,"Serious harm, machinery maintenance against other machinery work",3.739449541284404,3.7x
+Injuries,"Serious harm, on foot near vehicles against operating them",1.6552330694810906,1.7x
+Injuries,"Deaths per injury, rib falls against roof falls",5.9580712788259955,6.0x
+Injuries,"Share recorded as minor, lowest of the big underground mines",0.05252918287937743,5%
+Injuries,"Share recorded as minor, highest of the big underground mines",0.8,80%
+Inspections,Visits that wrote nothing,0.5878579252073228,59%
+Inspections,Share of inspector hours on full inspections,0.835217424667962,84%
+Inspections,"Average inspector hours, visits that found a serious danger",133.20055609846898,133
+Inspections,"Average inspector hours, visits that did not",12.107672103261956,12
+Inspections,Complaint visits that wrote nothing,0.6108655354341936,61%
+Inspections,Citations fixed the same day,0.5313759368762005,53%
+Inspections,Fixes where the same rule was broken again within a year,0.6732820336725562,67%
+Inspections,Fewer repeat roof falls after a roof-control citation,0.13790000000000002,14%

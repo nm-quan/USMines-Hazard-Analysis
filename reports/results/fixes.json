@@ -1,0 +1,502 @@
+{
+  "first_time_test_rows": 33323,
+  "first_time_came_back_share": 0.29967289859856555,
+  "scores_first_time": [
+    {
+      "approach": "Same rule cited here last year",
+      "auc": 0.5506,
+      "avg_precision": 0.3326,
+      "came_back_in_top_tenth": 0.3633
+    },
+    {
+      "approach": "How often the rule came back before",
+      "auc": 0.7319,
+      "avg_precision": 0.543,
+      "came_back_in_top_tenth": 0.6663
+    },
+    {
+      "approach": "LightGBM",
+      "auc": 0.7286,
+      "avg_precision": 0.5578,
+      "came_back_in_top_tenth": 0.6985
+    }
+  ],
+  "shap_first_time": [
+    {
+      "feature": "rule_cat",
+      "mean_abs_shap": 0.7167,
+      "direction": 0.0,
+      "label": "Which rule was broken"
+    },
+    {
+      "feature": "log_hours",
+      "mean_abs_shap": 0.2666,
+      "direction": 1.0,
+      "label": "Hours worked at the mine, last year"
+    },
+    {
+      "feature": "log_inspector_hours",
+      "mean_abs_shap": 0.0792,
+      "direction": 1.0,
+      "label": "Inspector hours at the mine, last year"
+    },
+    {
+      "feature": "days_to_fix",
+      "mean_abs_shap": 0.0572,
+      "direction": -1.0,
+      "label": "Days taken to fix"
+    },
+    {
+      "feature": "family",
+      "mean_abs_shap": 0.0501,
+      "direction": 0.0,
+      "label": "Kind of hazard"
+    },
+    {
+      "feature": "serious_cites_last_year",
+      "mean_abs_shap": 0.0488,
+      "direction": 1.0,
+      "label": "Serious citations here in the last year"
+    },
+    {
+      "feature": "severity_code",
+      "mean_abs_shap": 0.0472,
+      "direction": 1.0,
+      "label": "How bad an injury (inspector)"
+    },
+    {
+      "feature": "injuries_last_year",
+      "mean_abs_shap": 0.0438,
+      "direction": 1.0,
+      "label": "Injuries at the mine, last year"
+    },
+    {
+      "feature": "fixed_late",
+      "mean_abs_shap": 0.0414,
+      "direction": 1.0,
+      "label": "Fixed after the deadline"
+    },
+    {
+      "feature": "all_cites_last_year",
+      "mean_abs_shap": 0.0408,
+      "direction": 1.0,
+      "label": "All citations here in the last year"
+    },
+    {
+      "feature": "log_penalty",
+      "mean_abs_shap": 0.0394,
+      "direction": -1.0,
+      "label": "Proposed fine"
+    },
+    {
+      "feature": "likelihood_code",
+      "mean_abs_shap": 0.0389,
+      "direction": 1.0,
+      "label": "How likely an injury (inspector)"
+    },
+    {
+      "feature": "mine_type_code",
+      "mean_abs_shap": 0.0303,
+      "direction": 1.0,
+      "label": "Mine type"
+    },
+    {
+      "feature": "visit",
+      "mean_abs_shap": 0.0238,
+      "direction": 0.0,
+      "label": "Kind of visit"
+    },
+    {
+      "feature": "negligence_code",
+      "mean_abs_shap": 0.0216,
+      "direction": 1.0,
+      "label": "How careless (inspector)"
+    },
+    {
+      "feature": "people_affected",
+      "mean_abs_shap": 0.0075,
+      "direction": -1.0,
+      "label": "People exposed"
+    },
+    {
+      "feature": "contractor",
+      "mean_abs_shap": 0.0059,
+      "direction": -1.0,
+      "label": "Cited to a contractor"
+    },
+    {
+      "feature": "is_order",
+      "mean_abs_shap": 0.0058,
+      "direction": -1.0,
+      "label": "A stronger order, not a citation"
+    },
+    {
+      "feature": "serious",
+      "mean_abs_shap": 0.0045,
+      "direction": -1.0,
+      "label": "Marked serious (S&S)"
+    },
+    {
+      "feature": "same_rule_last_year",
+      "mean_abs_shap": 0.0,
+      "direction": 0.0,
+      "label": "Same rule cited here in the last year"
+    }
+  ],
+  "fixed_violations": 384408,
+  "came_back_share": 0.6732820336725562,
+  "test_rows": 110641,
+  "test_came_back_share": 0.6968935566381359,
+  "by_rule": [
+    {
+      "rule": "75.400",
+      "cited": 34947,
+      "came_back": 0.9846
+    },
+    {
+      "rule": "75.370(a)(1)",
+      "cited": 17785,
+      "came_back": 0.9669
+    },
+    {
+      "rule": "75.202(a)",
+      "cited": 14047,
+      "came_back": 0.9589
+    },
+    {
+      "rule": "75.1403",
+      "cited": 12469,
+      "came_back": 0.9561
+    },
+    {
+      "rule": "75.503",
+      "cited": 12851,
+      "came_back": 0.9546
+    },
+    {
+      "rule": "75.220(a)(1)",
+      "cited": 10988,
+      "came_back": 0.9477
+    },
+    {
+      "rule": "75.512",
+      "cited": 11337,
+      "came_back": 0.9445
+    },
+    {
+      "rule": "75.1731(a)",
+      "cited": 8593,
+      "came_back": 0.9389
+    },
+    {
+      "rule": "75.517",
+      "cited": 8695,
+      "came_back": 0.9335
+    },
+    {
+      "rule": "75.1731(b)",
+      "cited": 6941,
+      "came_back": 0.9235
+    },
+    {
+      "rule": "75.403",
+      "cited": 10065,
+      "came_back": 0.9181
+    },
+    {
+      "rule": "75.342(a)(4)",
+      "cited": 6498,
+      "came_back": 0.9175
+    },
+    {
+      "rule": "75.333(h)",
+      "cited": 5290,
+      "came_back": 0.8953
+    },
+    {
+      "rule": "75.1725(a)",
+      "cited": 5524,
+      "came_back": 0.8919
+    },
+    {
+      "rule": "75.604(b)",
+      "cited": 5172,
+      "came_back": 0.891
+    },
+    {
+      "rule": "75.1100-3",
+      "cited": 4766,
+      "came_back": 0.8575
+    },
+    {
+      "rule": "72.630(b)",
+      "cited": 3131,
+      "came_back": 0.81
+    },
+    {
+      "rule": "77.1606(c)",
+      "cited": 9948,
+      "came_back": 0.7621
+    },
+    {
+      "rule": "75.1722(a)",
+      "cited": 2453,
+      "came_back": 0.746
+    },
+    {
+      "rule": "77.1104",
+      "cited": 6457,
+      "came_back": 0.672
+    }
+  ],
+  "by_family": [
+    {
+      "family": "Roof and ground",
+      "size": 30892,
+      "mean": 0.8473
+    },
+    {
+      "family": "Coal dust and fire",
+      "size": 83837,
+      "mean": 0.7551
+    },
+    {
+      "family": "Electrical",
+      "size": 68640,
+      "mean": 0.715
+    },
+    {
+      "family": "Ventilation and exams",
+      "size": 64010,
+      "mean": 0.6927
+    },
+    {
+      "family": "Haulage",
+      "size": 36907,
+      "mean": 0.6902
+    },
+    {
+      "family": "Machinery and guarding",
+      "size": 50101,
+      "mean": 0.6464
+    },
+    {
+      "family": "Other",
+      "size": 50021,
+      "mean": 0.361
+    }
+  ],
+  "by_days_to_fix": [
+    {
+      "speed": "same day",
+      "size": 206514,
+      "mean": 0.6747
+    },
+    {
+      "speed": "1-7 days",
+      "size": 148176,
+      "mean": 0.6956
+    },
+    {
+      "speed": "8-30 days",
+      "size": 25651,
+      "mean": 0.5808
+    },
+    {
+      "speed": "over 30 days",
+      "size": 4067,
+      "mean": 0.3691
+    }
+  ],
+  "by_same_rule_history": [
+    {
+      "h": "never",
+      "size": 127797,
+      "mean": 0.3089
+    },
+    {
+      "h": "1-2 times",
+      "size": 73380,
+      "mean": 0.6255
+    },
+    {
+      "h": "3-9 times",
+      "size": 82252,
+      "mean": 0.8942
+    },
+    {
+      "h": "10+ times",
+      "size": 100979,
+      "mean": 0.9892
+    }
+  ],
+  "by_visit": [
+    {
+      "visit": "Complaint",
+      "size": 6172,
+      "mean": 0.7114
+    },
+    {
+      "visit": "Full inspection",
+      "size": 335734,
+      "mean": 0.6686
+    },
+    {
+      "visit": "Methane spot check",
+      "size": 25900,
+      "mean": 0.8336
+    },
+    {
+      "visit": "Other spot check",
+      "size": 8392,
+      "mean": 0.4418
+    },
+    {
+      "visit": "Other visit",
+      "size": 8210,
+      "mean": 0.5675
+    }
+  ],
+  "scores_all": [
+    {
+      "approach": "Same rule cited here last year",
+      "auc": 0.8822,
+      "avg_precision": 0.9503,
+      "came_back_in_top_tenth": 0.9986
+    },
+    {
+      "approach": "How often the rule came back before",
+      "auc": 0.8777,
+      "avg_precision": 0.9382,
+      "came_back_in_top_tenth": 0.9824
+    },
+    {
+      "approach": "LightGBM",
+      "auc": 0.9125,
+      "avg_precision": 0.9629,
+      "came_back_in_top_tenth": 0.9999
+    }
+  ],
+  "shap_all": [
+    {
+      "feature": "same_rule_last_year",
+      "mean_abs_shap": 1.3475,
+      "direction": 1.0,
+      "label": "Same rule cited here in the last year"
+    },
+    {
+      "feature": "rule_cat",
+      "mean_abs_shap": 1.04,
+      "direction": 0.0,
+      "label": "Which rule was broken"
+    },
+    {
+      "feature": "log_hours",
+      "mean_abs_shap": 0.4373,
+      "direction": 1.0,
+      "label": "Hours worked at the mine, last year"
+    },
+    {
+      "feature": "log_inspector_hours",
+      "mean_abs_shap": 0.1693,
+      "direction": 1.0,
+      "label": "Inspector hours at the mine, last year"
+    },
+    {
+      "feature": "injuries_last_year",
+      "mean_abs_shap": 0.0843,
+      "direction": 1.0,
+      "label": "Injuries at the mine, last year"
+    },
+    {
+      "feature": "all_cites_last_year",
+      "mean_abs_shap": 0.067,
+      "direction": -1.0,
+      "label": "All citations here in the last year"
+    },
+    {
+      "feature": "serious_cites_last_year",
+      "mean_abs_shap": 0.0629,
+      "direction": -1.0,
+      "label": "Serious citations here in the last year"
+    },
+    {
+      "feature": "days_to_fix",
+      "mean_abs_shap": 0.0378,
+      "direction": -1.0,
+      "label": "Days taken to fix"
+    },
+    {
+      "feature": "mine_type_code",
+      "mean_abs_shap": 0.0357,
+      "direction": -1.0,
+      "label": "Mine type"
+    },
+    {
+      "feature": "family",
+      "mean_abs_shap": 0.0345,
+      "direction": 0.0,
+      "label": "Kind of hazard"
+    },
+    {
+      "feature": "fixed_late",
+      "mean_abs_shap": 0.0253,
+      "direction": 1.0,
+      "label": "Fixed after the deadline"
+    },
+    {
+      "feature": "log_penalty",
+      "mean_abs_shap": 0.0246,
+      "direction": 1.0,
+      "label": "Proposed fine"
+    },
+    {
+      "feature": "severity_code",
+      "mean_abs_shap": 0.0239,
+      "direction": 1.0,
+      "label": "How bad an injury (inspector)"
+    },
+    {
+      "feature": "likelihood_code",
+      "mean_abs_shap": 0.0189,
+      "direction": 1.0,
+      "label": "How likely an injury (inspector)"
+    },
+    {
+      "feature": "visit",
+      "mean_abs_shap": 0.0116,
+      "direction": 0.0,
+      "label": "Kind of visit"
+    },
+    {
+      "feature": "negligence_code",
+      "mean_abs_shap": 0.0081,
+      "direction": 1.0,
+      "label": "How careless (inspector)"
+    },
+    {
+      "feature": "people_affected",
+      "mean_abs_shap": 0.0035,
+      "direction": -1.0,
+      "label": "People exposed"
+    },
+    {
+      "feature": "is_order",
+      "mean_abs_shap": 0.0022,
+      "direction": -1.0,
+      "label": "A stronger order, not a citation"
+    },
+    {
+      "feature": "contractor",
+      "mean_abs_shap": 0.0016,
+      "direction": -1.0,
+      "label": "Cited to a contractor"
+    },
+    {
+      "feature": "serious",
+      "mean_abs_shap": 0.0009,
+      "direction": -1.0,
+      "label": "Marked serious (S&S)"
+    }
+  ]
+}

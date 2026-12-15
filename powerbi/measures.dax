@@ -1,0 +1,123 @@
+// DAX measures for the Mine Safety report, all kept in the Measure table.
+// src/measures.py turns this file into measures.tmdl, which adds them all at once
+// (TMDL view > paste > Apply). The line after each measure gives its number format.
+
+// ---------------------------------------------------------------- Page 1: overview (mine_quarter)
+
+Hours = SUM ( mine_quarter[hours] )
+// Format: Whole number
+
+Million hours = [Hours] / 1000000
+// Format: Decimal, 1 place
+
+Injuries = SUM ( mine_quarter[injuries] )
+// Format: Whole number
+
+Lost time injuries = SUM ( mine_quarter[lost_time] )
+// Format: Whole number
+
+Minor injuries = SUM ( mine_quarter[minor] )
+// Format: Whole number
+
+Serious injuries = SUM ( mine_quarter[serious] )
+// Format: Whole number. Serious = death or permanent disability.
+
+TIFR = DIVIDE ( [Injuries], [Hours] ) * 1000000
+// Format: Decimal, 1 place. Injuries per million hours worked.
+
+LTIFR = DIVIDE ( [Lost time injuries], [Hours] ) * 1000000
+// Format: Decimal, 1 place
+
+Minor injury rate = DIVIDE ( [Minor injuries], [Hours] ) * 1000000
+// Format: Decimal, 1 place
+
+Serious injury rate = DIVIDE ( [Serious injuries], [Hours] ) * 1000000
+// Format: Decimal, 2 places
+
+Mines working = CALCULATE ( DISTINCTCOUNT ( mine_quarter[mine_id] ), mine_quarter[hours] > 0 )
+// Format: Whole number
+
+TIFR change on previous year =
+VAR y = MAX ( dim_year[year] )
+VAR thisYear = CALCULATE ( [TIFR], dim_year[year] = y )
+VAR lastYear = CALCULATE ( [TIFR], dim_year[year] = y - 1 )
+RETURN DIVIDE ( thisYear - lastYear, lastYear )
+// Format: Percentage, 0 places
+
+// ---------------------------------------------------------------- Page 2: injuries and severity (injuries)
+
+Injury reports = COUNTROWS ( injuries )
+// Format: Whole number
+
+Deaths = CALCULATE ( COUNTROWS ( injuries ), injuries[severity_tier] = "Death" )
+// Format: Whole number
+
+Deaths or permanent disabilities =
+CALCULATE ( COUNTROWS ( injuries ), injuries[severity_group] = "Death or permanent disability" )
+// Format: Whole number
+
+Serious per 1000 injuries = DIVIDE ( [Deaths or permanent disabilities], [Injury reports] ) * 1000
+// Format: Decimal, 0 places. Of every 1,000 injuries of this kind, how many killed or permanently disabled.
+
+Share of injuries = DIVIDE ( [Injury reports], CALCULATE ( [Injury reports], ALLSELECTED ( injuries ) ) )
+// Format: Percentage, 0 places
+
+Share of deaths = DIVIDE ( [Deaths], CALCULATE ( [Deaths], ALLSELECTED ( injuries ) ) )
+// Format: Percentage, 0 places
+
+Share of serious =
+DIVIDE ( [Deaths or permanent disabilities], CALCULATE ( [Deaths or permanent disabilities], ALLSELECTED ( injuries ) ) )
+// Format: Percentage, 0 places
+
+Median days lost = MEDIAN ( injuries[days_lost] )
+// Format: Whole number
+
+// ---------------------------------------------------------------- Page 3: inspections (inspections, violations, followups)
+
+Visits = COUNTROWS ( inspections )
+// Format: Whole number
+
+Inspector hours = SUM ( inspections[on_site_hours] )
+// Format: Whole number
+
+Share of inspector hours = DIVIDE ( [Inspector hours], CALCULATE ( [Inspector hours], ALLSELECTED ( inspections ) ) )
+// Format: Percentage, 0 places
+
+Visits finding a serious danger = DIVIDE ( CALCULATE ( [Visits], inspections[found_serious] = 1 ), [Visits] )
+// Format: Percentage, 0 places
+
+Visits that wrote nothing = DIVIDE ( CALCULATE ( [Visits], inspections[found_anything] = 0 ), [Visits] )
+// Format: Percentage, 0 places
+
+Serious dangers per 10 inspector hours = DIVIDE ( SUM ( inspections[serious_found] ), [Inspector hours] ) * 10
+// Format: Decimal, 2 places
+
+Average inspector hours per visit = AVERAGE ( inspections[on_site_hours] )
+// Format: Decimal, 0 places
+
+Visits followed by an injury within 90 days =
+DIVIDE ( CALCULATE ( [Visits], inspections[injuries_next_90_days] > 0 ), [Visits] )
+// Format: Percentage, 0 places
+
+Citations = COUNTROWS ( violations )
+// Format: Whole number
+
+Serious share of citations = AVERAGE ( violations[serious] )
+// Format: Percentage, 0 places
+
+Median days to fix = MEDIAN ( violations[days_to_fix] )
+// Format: Whole number
+
+Fixed the same day =
+DIVIDE (
+    CALCULATE ( [Citations], violations[days_to_fix] = 0 ),
+    CALCULATE ( [Citations], NOT ISBLANK ( violations[days_to_fix] ) )
+)
+// Format: Percentage, 0 places
+
+Came back within a year = AVERAGE ( violations[came_back] )
+// Format: Percentage, 0 places. Same rule broken again at the same mine within a year of the fix.
+
+Repeat injuries per million hours =
+DIVIDE ( SUM ( followups[repeats_6_months] ), SUM ( followups[hours_after] ) ) * 1000000
+// Format: Decimal, 1 place. Raw rate, not adjusted. The fair comparison is in res_repeat_followup.

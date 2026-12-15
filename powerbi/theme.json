@@ -1,0 +1,19 @@
+{
+  "name": "Mine Safety",
+  "dataColors": ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"],
+  "background": "#FFFFFF",
+  "foreground": "#0b0b0b",
+  "tableAccent": "#2a78d6",
+  "good": "#0ca30c",
+  "neutral": "#fab219",
+  "bad": "#d03b3b",
+  "minimum": "#2a78d6",
+  "center": "#f0efec",
+  "maximum": "#e34948",
+  "textClasses": {
+    "callout": { "fontSize": 28, "fontFace": "Segoe UI", "color": "#0b0b0b" },
+    "title": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0b0b0b" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0b0b0b" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#52514e" }
+  }
+}

@@ -1,4 +1,4 @@
-# Day one: data and database
+# Data and database
 duckdb>=1.1
 pandas
 pyarrow
@@ -6,10 +6,12 @@ requests
 jupyterlab
 matplotlib
 
-# Later: models and the assistant. Remove the # when you get there.
-# scikit-learn
-# statsmodels
-# lightgbm
-# shap
-# streamlit
-# anthropic
+# Analysis: statistics, models and text
+scipy
+scikit-learn
+statsmodels
+lightgbm
+shap
+
+# Power BI export
+xlsxwriter

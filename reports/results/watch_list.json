@@ -1,0 +1,929 @@
+{
+  "link_steps": [
+    {
+      "step": "1. No allowances",
+      "ratio_per_doubling": 1.2378,
+      "lo": 1.197,
+      "hi": 1.28,
+      "p": 0.0,
+      "alpha": 0.3805,
+      "rows": 25925,
+      "mines": 918
+    },
+    {
+      "step": "2. + mine type and quarter",
+      "ratio_per_doubling": 1.114,
+      "lo": 1.0696,
+      "hi": 1.1604,
+      "p": 0.0,
+      "alpha": 0.3335,
+      "rows": 25925,
+      "mines": 918
+    },
+    {
+      "step": "3. + each mine compared with itself",
+      "ratio_per_doubling": 1.0369,
+      "lo": 1.0137,
+      "hi": 1.0607,
+      "p": 0.0017,
+      "alpha": 0.0677,
+      "rows": 25925,
+      "mines": 918
+    },
+    {
+      "step": "4. + inspector hours (main model)",
+      "ratio_per_doubling": 1.0343,
+      "lo": 1.0105,
+      "hi": 1.0586,
+      "p": 0.0046,
+      "alpha": 0.0677,
+      "rows": 25925,
+      "mines": 918
+    },
+    {
+      "step": "5. + this quarter's injuries",
+      "ratio_per_doubling": 1.0163,
+      "lo": 0.9928,
+      "hi": 1.0404,
+      "p": 0.1751,
+      "alpha": 0.0551,
+      "rows": 25925,
+      "mines": 918
+    },
+    {
+      "step": "6. Main model, underground mines only",
+      "ratio_per_doubling": 1.0071,
+      "lo": 0.9765,
+      "hi": 1.0387,
+      "p": 0.6528,
+      "alpha": 0.0664,
+      "rows": 7812,
+      "mines": 305
+    }
+  ],
+  "link_bands": [
+    {
+      "band": "1-2",
+      "ratio_vs_none": 1.0336,
+      "lo": 0.9638,
+      "hi": 1.1085,
+      "p": 0.3546,
+      "mine_quarters": 4569
+    },
+    {
+      "band": "3-5",
+      "ratio_vs_none": 1.1154,
+      "lo": 1.0315,
+      "hi": 1.2062,
+      "p": 0.0062,
+      "mine_quarters": 2567
+    },
+    {
+      "band": "6-10",
+      "ratio_vs_none": 1.1461,
+      "lo": 1.0543,
+      "hi": 1.2459,
+      "p": 0.0014,
+      "mine_quarters": 1860
+    },
+    {
+      "band": "more than 10",
+      "ratio_vs_none": 1.1879,
+      "lo": 1.0781,
+      "hi": 1.3089,
+      "p": 0.0005,
+      "mine_quarters": 2177
+    }
+  ],
+  "link_extra": {
+    "serious_and_other_dangers": {
+      "serious_per_doubling": [
+        1.0238215221707085,
+        0.9964505655726755,
+        1.0519443166330322,
+        0.08860322735756143
+      ],
+      "other_per_doubling": [
+        1.0180906670372545,
+        0.9916946490925502,
+        1.0451892699600813,
+        0.18098504505635005
+      ]
+    },
+    "sample": {
+      "rows": 25925,
+      "mines": 918
+    }
+  },
+  "raw_bands": [
+    {
+      "band": "None",
+      "mine_quarters": 26141,
+      "injuries": 2622.0,
+      "hours": 337720947.0,
+      "rate": 7.764,
+      "lo": 7.469,
+      "hi": 8.067,
+      "underground_share": 0.096
+    },
+    {
+      "band": "1-2",
+      "mine_quarters": 5738,
+      "injuries": 2139.0,
+      "hours": 182452486.0,
+      "rate": 11.724,
+      "lo": 11.232,
+      "hi": 12.231,
+      "underground_share": 0.347
+    },
+    {
+      "band": "3-5",
+      "mine_quarters": 2861,
+      "injuries": 2334.0,
+      "hours": 151192303.0,
+      "rate": 15.437,
+      "lo": 14.817,
+      "hi": 16.077,
+      "underground_share": 0.606
+    },
+    {
+      "band": "6-10",
+      "mine_quarters": 1956,
+      "injuries": 2817.0,
+      "hours": 151132105.0,
+      "rate": 18.639,
+      "lo": 17.957,
+      "hi": 19.341,
+      "underground_share": 0.8
+    },
+    {
+      "band": "More than 10",
+      "mine_quarters": 2210,
+      "injuries": 8375.0,
+      "hours": 335899692.0,
+      "rate": 24.933,
+      "lo": 24.402,
+      "hi": 25.473,
+      "underground_share": 0.898
+    }
+  ],
+  "watch_list_scores": [
+    {
+      "approach": "Simple rule",
+      "injuries_caught_top10": 0.7421,
+      "injured_mines_caught_top10": 0.4616,
+      "quarter_min": 0.7107,
+      "quarter_max": 0.7713,
+      "rate_lift_top10_mines_over_20k_hours": 2.5869,
+      "poisson_deviance": 1.3166,
+      "per_quarter": [
+        0.7404,
+        0.7458,
+        0.7238,
+        0.7565,
+        0.7107,
+        0.7549,
+        0.7286,
+        0.7438,
+        0.7265,
+        0.7431,
+        0.7628,
+        0.7713
+      ]
+    },
+    {
+      "approach": "Regression",
+      "injuries_caught_top10": 0.7588,
+      "injured_mines_caught_top10": 0.4765,
+      "quarter_min": 0.7247,
+      "quarter_max": 0.801,
+      "rate_lift_top10_mines_over_20k_hours": 2.4336,
+      "poisson_deviance": 0.5197,
+      "per_quarter": [
+        0.7548,
+        0.7571,
+        0.7262,
+        0.801,
+        0.7247,
+        0.7574,
+        0.7588,
+        0.7531,
+        0.7453,
+        0.7584,
+        0.7908,
+        0.7805
+      ]
+    },
+    {
+      "approach": "LightGBM",
+      "injuries_caught_top10": 0.7577,
+      "injured_mines_caught_top10": 0.4753,
+      "quarter_min": 0.7247,
+      "quarter_max": 0.7934,
+      "rate_lift_top10_mines_over_20k_hours": 2.485,
+      "poisson_deviance": 0.5175,
+      "per_quarter": [
+        0.7524,
+        0.7571,
+        0.7333,
+        0.788,
+        0.7247,
+        0.7525,
+        0.7588,
+        0.7562,
+        0.756,
+        0.7462,
+        0.7934,
+        0.7744
+      ]
+    },
+    {
+      "approach": "Biggest mines first",
+      "injuries_caught_top10": 0.7188,
+      "injured_mines_caught_top10": 0.436,
+      "quarter_min": 0.6657,
+      "quarter_max": 0.7805,
+      "rate_lift_top10_mines_over_20k_hours": 1.2151,
+      "poisson_deviance": NaN,
+      "per_quarter": [
+        0.6947,
+        0.7203,
+        0.6881,
+        0.7513,
+        0.6657,
+        0.6887,
+        0.6985,
+        0.7438,
+        0.7239,
+        0.7187,
+        0.7679,
+        0.7805
+      ]
+    }
+  ],
+  "watch_list_vs_simple_rule": {
+    "Regression": {
+      "mean_diff_vs_rule": 0.01665833333333332,
+      "lo": 0.008884852595737193,
+      "hi": 0.024431814070929446,
+      "quarters_better": 12,
+      "quarters": 12
+    },
+    "LightGBM": {
+      "mean_diff_vs_rule": 0.015399999999999988,
+      "lo": 0.007736610845498338,
+      "hi": 0.023063389154501637,
+      "quarters_better": 11,
+      "quarters": 12
+    }
+  },
+  "train_rows": 25705,
+  "test_rows": 9581,
+  "lightgbm_trees": 501,
+  "shap": [
+    {
+      "feature": "employees",
+      "mean_abs_shap": 0.5946,
+      "direction": 1.0,
+      "label": "Employees this quarter"
+    },
+    {
+      "feature": "hours",
+      "mean_abs_shap": 0.5422,
+      "direction": 1.0,
+      "label": "Hours worked this quarter"
+    },
+    {
+      "feature": "rate_12q",
+      "mean_abs_shap": 0.1574,
+      "direction": 1.0,
+      "label": "Injury rate, last 3 years"
+    },
+    {
+      "feature": "inj_4q",
+      "mean_abs_shap": 0.1544,
+      "direction": 1.0,
+      "label": "Injuries in the last 12 months"
+    },
+    {
+      "feature": "insp_hours_4q",
+      "mean_abs_shap": 0.1387,
+      "direction": 1.0,
+      "label": "Inspector hours, last 12 months"
+    },
+    {
+      "feature": "insp_hours",
+      "mean_abs_shap": 0.1265,
+      "direction": 1.0,
+      "label": "Inspector hours this quarter"
+    },
+    {
+      "feature": "mine_type_code",
+      "mean_abs_shap": 0.0637,
+      "direction": -1.0,
+      "label": "Mine type"
+    },
+    {
+      "feature": "dangers_4q",
+      "mean_abs_shap": 0.0579,
+      "direction": 1.0,
+      "label": "All dangers found, last 12 months"
+    },
+    {
+      "feature": "hours_4q",
+      "mean_abs_shap": 0.0498,
+      "direction": -1.0,
+      "label": "Hours worked in the last 12 months"
+    },
+    {
+      "feature": "rate_4q",
+      "mean_abs_shap": 0.0402,
+      "direction": 1.0,
+      "label": "Injury rate, last 12 months"
+    },
+    {
+      "feature": "ss",
+      "mean_abs_shap": 0.0354,
+      "direction": 1.0,
+      "label": "Serious dangers found this quarter"
+    },
+    {
+      "feature": "active_12q",
+      "mean_abs_shap": 0.0344,
+      "direction": -1.0,
+      "label": "Quarters worked in the last 3 years"
+    },
+    {
+      "feature": "inj_12q",
+      "mean_abs_shap": 0.0327,
+      "direction": 1.0,
+      "label": "Injuries in the last 3 years"
+    },
+    {
+      "feature": "injuries",
+      "mean_abs_shap": 0.0327,
+      "direction": 1.0,
+      "label": "Injuries this quarter"
+    },
+    {
+      "feature": "qtr_next",
+      "mean_abs_shap": 0.0185,
+      "direction": -1.0,
+      "label": "Quarter of the year"
+    },
+    {
+      "feature": "ss_4q",
+      "mean_abs_shap": 0.0184,
+      "direction": -1.0,
+      "label": "Serious dangers found, last 12 months"
+    },
+    {
+      "feature": "lost_time",
+      "mean_abs_shap": 0.0048,
+      "direction": 1.0,
+      "label": "Lost time injuries this quarter"
+    }
+  ],
+  "watch_list_from": "2025 Q4",
+  "watch_list_top": [
+    {
+      "mine_name": "MARSHALL COUNTY MINE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 148.0,
+      "pred_rule": 36.85
+    },
+    {
+      "mine_name": "Oak Grove Mine",
+      "state": "AL",
+      "mine_type": "Underground",
+      "inj_4q": 52.0,
+      "pred_rule": 12.88
+    },
+    {
+      "mine_name": "Marion County Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 51.0,
+      "pred_rule": 12.66
+    },
+    {
+      "mine_name": "Henderson County Mine",
+      "state": "KY",
+      "mine_type": "Underground",
+      "inj_4q": 31.0,
+      "pred_rule": 11.42
+    },
+    {
+      "mine_name": "RIVER VIEW MINE",
+      "state": "KY",
+      "mine_type": "Underground",
+      "inj_4q": 56.0,
+      "pred_rule": 10.37
+    },
+    {
+      "mine_name": "Mach #1 Mine",
+      "state": "IL",
+      "mine_type": "Underground",
+      "inj_4q": 47.0,
+      "pred_rule": 10.19
+    },
+    {
+      "mine_name": "Harrison County Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 37.0,
+      "pred_rule": 9.0
+    },
+    {
+      "mine_name": "OHIO COUNTY MINE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 35.0,
+      "pred_rule": 8.86
+    },
+    {
+      "mine_name": "Oaktown Fuels Mine No. 1",
+      "state": "IN",
+      "mine_type": "Underground",
+      "inj_4q": 28.0,
+      "pred_rule": 7.02
+    },
+    {
+      "mine_name": "Prairie Eagle-Underground",
+      "state": "IL",
+      "mine_type": "Underground",
+      "inj_4q": 26.0,
+      "pred_rule": 6.49
+    },
+    {
+      "mine_name": "CARDINAL",
+      "state": "KY",
+      "mine_type": "Underground",
+      "inj_4q": 27.0,
+      "pred_rule": 6.4
+    },
+    {
+      "mine_name": "Buchanan Mine #1",
+      "state": "VA",
+      "mine_type": "Underground",
+      "inj_4q": 24.0,
+      "pred_rule": 5.87
+    },
+    {
+      "mine_name": "MC#1 Mine",
+      "state": "IL",
+      "mine_type": "Underground",
+      "inj_4q": 24.0,
+      "pred_rule": 5.53
+    },
+    {
+      "mine_name": "Lively Grove Mine",
+      "state": "IL",
+      "mine_type": "Underground",
+      "inj_4q": 21.0,
+      "pred_rule": 5.32
+    },
+    {
+      "mine_name": "Cumberland Mine",
+      "state": "PA",
+      "mine_type": "Underground",
+      "inj_4q": 22.0,
+      "pred_rule": 4.98
+    },
+    {
+      "mine_name": "Bailey Mine",
+      "state": "PA",
+      "mine_type": "Underground",
+      "inj_4q": 21.0,
+      "pred_rule": 4.95
+    },
+    {
+      "mine_name": "TUNNEL RIDGE MINE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 20.0,
+      "pred_rule": 4.89
+    },
+    {
+      "mine_name": "ROAD FORK #52 MINE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 20.0,
+      "pred_rule": 4.72
+    },
+    {
+      "mine_name": "DEEP MINE 41",
+      "state": "VA",
+      "mine_type": "Underground",
+      "inj_4q": 19.0,
+      "pred_rule": 4.59
+    },
+    {
+      "mine_name": "Shoal Creek Mine",
+      "state": "AL",
+      "mine_type": "Underground",
+      "inj_4q": 16.0,
+      "pred_rule": 3.94
+    },
+    {
+      "mine_name": "Gibson South",
+      "state": "IN",
+      "mine_type": "Underground",
+      "inj_4q": 16.0,
+      "pred_rule": 3.77
+    },
+    {
+      "mine_name": "No 7 Mine",
+      "state": "AL",
+      "mine_type": "Underground",
+      "inj_4q": 15.0,
+      "pred_rule": 3.66
+    },
+    {
+      "mine_name": "North Antelope Rochelle Mine",
+      "state": "WY",
+      "mine_type": "Surface",
+      "inj_4q": 13.0,
+      "pred_rule": 3.38
+    },
+    {
+      "mine_name": "MINE NO. 1",
+      "state": "IL",
+      "mine_type": "Underground",
+      "inj_4q": 14.0,
+      "pred_rule": 3.31
+    },
+    {
+      "mine_name": "Deer Run Mine",
+      "state": "IL",
+      "mine_type": "Underground",
+      "inj_4q": 14.0,
+      "pred_rule": 3.24
+    },
+    {
+      "mine_name": "No 4 Mine",
+      "state": "AL",
+      "mine_type": "Underground",
+      "inj_4q": 13.0,
+      "pred_rule": 3.22
+    },
+    {
+      "mine_name": "Excel #5",
+      "state": "KY",
+      "mine_type": "Underground",
+      "inj_4q": 11.0,
+      "pred_rule": 2.77
+    },
+    {
+      "mine_name": "BLACK EAGLE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 11.0,
+      "pred_rule": 2.74
+    },
+    {
+      "mine_name": "PANTHER EAGLE MINE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 10.0,
+      "pred_rule": 2.61
+    },
+    {
+      "mine_name": "LEER MINE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 11.0,
+      "pred_rule": 2.55
+    },
+    {
+      "mine_name": "SUFCO",
+      "state": "UT",
+      "mine_type": "Underground",
+      "inj_4q": 9.0,
+      "pred_rule": 2.14
+    },
+    {
+      "mine_name": "Emery Valley Mine",
+      "state": "UT",
+      "mine_type": "Underground",
+      "inj_4q": 11.0,
+      "pred_rule": 2.08
+    },
+    {
+      "mine_name": "FOIDEL CREEK MINE",
+      "state": "CO",
+      "mine_type": "Underground",
+      "inj_4q": 10.0,
+      "pred_rule": 2.05
+    },
+    {
+      "mine_name": "TWIN BRANCH NO 1 SURFACE",
+      "state": "WV",
+      "mine_type": "Surface",
+      "inj_4q": 8.0,
+      "pred_rule": 2.05
+    },
+    {
+      "mine_name": "Berwind Deep Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 9.0,
+      "pred_rule": 2.01
+    },
+    {
+      "mine_name": "AFFINITY MINE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 8.0,
+      "pred_rule": 1.92
+    },
+    {
+      "mine_name": "MADISON MINE",
+      "state": "PA",
+      "mine_type": "Underground",
+      "inj_4q": 8.0,
+      "pred_rule": 1.92
+    },
+    {
+      "mine_name": "CRESSON",
+      "state": "PA",
+      "mine_type": "Underground",
+      "inj_4q": 8.0,
+      "pred_rule": 1.9
+    },
+    {
+      "mine_name": "Blue Creek Mine No. 1",
+      "state": "AL",
+      "mine_type": "Underground",
+      "inj_4q": 6.0,
+      "pred_rule": 1.87
+    },
+    {
+      "mine_name": "Mountain View Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 8.0,
+      "pred_rule": 1.84
+    },
+    {
+      "mine_name": "Winchester Peerless Rachel Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 8.0,
+      "pred_rule": 1.83
+    },
+    {
+      "mine_name": "Bear Run Mine",
+      "state": "IN",
+      "mine_type": "Surface",
+      "inj_4q": 7.0,
+      "pred_rule": 1.81
+    },
+    {
+      "mine_name": "ENLOW FORK MINE",
+      "state": "PA",
+      "mine_type": "Underground",
+      "inj_4q": 7.0,
+      "pred_rule": 1.72
+    },
+    {
+      "mine_name": "BELCHER BRANCH",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 8.0,
+      "pred_rule": 1.7
+    },
+    {
+      "mine_name": "Michael Powellton  Deep Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 7.0,
+      "pred_rule": 1.69
+    },
+    {
+      "mine_name": "Bull Mountains Mine No 1",
+      "state": "MT",
+      "mine_type": "Underground",
+      "inj_4q": 7.0,
+      "pred_rule": 1.68
+    },
+    {
+      "mine_name": "Fossil Rock Mine",
+      "state": "UT",
+      "mine_type": "Underground",
+      "inj_4q": 5.0,
+      "pred_rule": 1.64
+    },
+    {
+      "mine_name": "West Elk Mine",
+      "state": "CO",
+      "mine_type": "Underground",
+      "inj_4q": 7.0,
+      "pred_rule": 1.63
+    },
+    {
+      "mine_name": "SKYLINE MINE #3",
+      "state": "UT",
+      "mine_type": "Underground",
+      "inj_4q": 7.0,
+      "pred_rule": 1.54
+    },
+    {
+      "mine_name": "Stonecoal Branch Mine No. 2",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 6.0,
+      "pred_rule": 1.5
+    },
+    {
+      "mine_name": "DEEP MINE 44",
+      "state": "VA",
+      "mine_type": "Underground",
+      "inj_4q": 6.0,
+      "pred_rule": 1.47
+    },
+    {
+      "mine_name": "BRUSH VALLEY",
+      "state": "PA",
+      "mine_type": "Underground",
+      "inj_4q": 6.0,
+      "pred_rule": 1.46
+    },
+    {
+      "mine_name": "HARVEY MINE",
+      "state": "PA",
+      "mine_type": "Underground",
+      "inj_4q": 6.0,
+      "pred_rule": 1.45
+    },
+    {
+      "mine_name": "Workman Creek Surface",
+      "state": "WV",
+      "mine_type": "Surface",
+      "inj_4q": 6.0,
+      "pred_rule": 1.4
+    },
+    {
+      "mine_name": "LONGVIEW MINE",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 5.0,
+      "pred_rule": 1.34
+    },
+    {
+      "mine_name": "PARKWOOD MINE",
+      "state": "PA",
+      "mine_type": "Underground",
+      "inj_4q": 5.0,
+      "pred_rule": 1.21
+    },
+    {
+      "mine_name": "Eagle Energy Mine No.1",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 3.0,
+      "pred_rule": 1.19
+    },
+    {
+      "mine_name": "Itmann No 5",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 10.0,
+      "pred_rule": 1.18
+    },
+    {
+      "mine_name": "Glen Alum Tunnel Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 5.0,
+      "pred_rule": 1.15
+    },
+    {
+      "mine_name": "Friendsville Mine",
+      "state": "IL",
+      "mine_type": "Surface",
+      "inj_4q": 4.0,
+      "pred_rule": 1.15
+    },
+    {
+      "mine_name": "Lower War Eagle",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 5.0,
+      "pred_rule": 1.14
+    },
+    {
+      "mine_name": "Kemmerer Mine",
+      "state": "WY",
+      "mine_type": "Surface",
+      "inj_4q": 6.0,
+      "pred_rule": 1.13
+    },
+    {
+      "mine_name": "Maple Eagle No. 1 Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 5.0,
+      "pred_rule": 1.13
+    },
+    {
+      "mine_name": "Mountaineer II Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 5.0,
+      "pred_rule": 1.12
+    },
+    {
+      "mine_name": "Ellangowan Stripping",
+      "state": "PA",
+      "mine_type": "Surface",
+      "inj_4q": 3.0,
+      "pred_rule": 1.05
+    },
+    {
+      "mine_name": "Belle Ayr Mine",
+      "state": "WY",
+      "mine_type": "Surface",
+      "inj_4q": 4.0,
+      "pred_rule": 1.04
+    },
+    {
+      "mine_name": "Colowyo Mine",
+      "state": "CO",
+      "mine_type": "Surface",
+      "inj_4q": 4.0,
+      "pred_rule": 1.03
+    },
+    {
+      "mine_name": "Black Thunder",
+      "state": "WY",
+      "mine_type": "Surface",
+      "inj_4q": 4.0,
+      "pred_rule": 1.03
+    },
+    {
+      "mine_name": "San Miguel Lignite Mine",
+      "state": "TX",
+      "mine_type": "Surface",
+      "inj_4q": 4.0,
+      "pred_rule": 0.97
+    },
+    {
+      "mine_name": "Muddy Bridge",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 4.0,
+      "pred_rule": 0.96
+    },
+    {
+      "mine_name": "Jim Bridger Mine",
+      "state": "WY",
+      "mine_type": "Surface",
+      "inj_4q": 4.0,
+      "pred_rule": 0.95
+    },
+    {
+      "mine_name": "Samples Surface Mine",
+      "state": "WV",
+      "mine_type": "Surface",
+      "inj_4q": 4.0,
+      "pred_rule": 0.92
+    },
+    {
+      "mine_name": "Lynn Branch No. 2 Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 4.0,
+      "pred_rule": 0.91
+    },
+    {
+      "mine_name": "Deserado Mine",
+      "state": "CO",
+      "mine_type": "Underground",
+      "inj_4q": 4.0,
+      "pred_rule": 0.9
+    },
+    {
+      "mine_name": "Big Creek Surface",
+      "state": "VA",
+      "mine_type": "Surface",
+      "inj_4q": 4.0,
+      "pred_rule": 0.9
+    },
+    {
+      "mine_name": "680-S1",
+      "state": "KY",
+      "mine_type": "Surface",
+      "inj_4q": 1.0,
+      "pred_rule": 0.89
+    },
+    {
+      "mine_name": "Rolling Thunder Mine",
+      "state": "WV",
+      "mine_type": "Underground",
+      "inj_4q": 4.0,
+      "pred_rule": 0.89
+    }
+  ]
+}

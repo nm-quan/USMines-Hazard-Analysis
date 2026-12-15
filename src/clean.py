@@ -8,10 +8,12 @@ counts before and after, and the whole log is saved to reports/cleaning_log.md
 for the README. Change a rule, run this again, and the log updates itself.
 
 Tables it builds:
+    mine_hours    one row per mine and quarter, with hours worked
     accidents     one row per injured mine employee, typed and trimmed
     violations    one row per danger an inspector cited
-    mine_hours    one row per mine and quarter, with hours worked
-    mine_quarter  mine_hours plus injury and danger counts: the analysis table
+    inspections   one row per inspector visit
+    mines         one row per coal mine: type, status and location
+    mine_quarter  mine_hours plus injury, danger and inspection counts: the analysis table
 """
 from __future__ import annotations
 
@@ -32,11 +34,20 @@ FIRST_YEAR, LAST_YEAR = 2015, 2025
 # Left out: 00 accident only, 07 occupational illness, 08 natural causes,
 #   09 non-employees, 10 all other cases including first aid.
 INJURY_CODES = "('01', '02', '03', '04', '05', '06')"
-LOST_TIME_CODES = "('01', '02', '03', '04')"  # closest match to AGL's lost time injuries
+LOST_TIME_CODES = "('01', '02', '03', '04')"  # lost time injuries (LTI)
+SERIOUS_CODES = "('01', '02')"                # death or permanent disability
 
 YEARS = f"TRY_CAST(CAL_YR AS INTEGER) BETWEEN {FIRST_YEAR} AND {LAST_YEAR}"
 COAL = "upper(trim(COAL_METAL_IND)) = 'C'"
 DATE_FORMATS = "['%m/%d/%Y', '%Y-%m-%d', '%d-%b-%y']"
+
+# A mine counts as coal when it reports its hours as coal. The other files carry
+# their own coal/metal flag, which disagrees for some mines, so their rows are
+# matched to this list by mine number instead.
+COAL_MINE = f"""lpad(trim(MINE_ID), 7, '0') IN (
+    SELECT lpad(trim(MINE_ID), 7, '0') FROM raw_mine_hours WHERE {COAL} AND {YEARS})"""
+COAL_MINE_NOTE = ("Mines that report their hours as coal. This file's own coal/metal "
+                  "flag disagrees for some mines, so rows are matched by mine number.")
 
 
 def rows(con: duckdb.DuckDBPyConnection, table: str) -> int:
@@ -73,7 +84,8 @@ def check(con, step: str, table: str, sql: str, note: str = "") -> int:
 
 def clean_accidents(con) -> None:
     con.execute("CREATE OR REPLACE TABLE accidents AS SELECT * FROM raw_accidents")
-    rule(con, "accidents", "keep coal mines", f"SELECT * FROM accidents WHERE {COAL}")
+    rule(con, "accidents", "keep coal mines", f"SELECT * FROM accidents WHERE {COAL_MINE}",
+         COAL_MINE_NOTE)
     rule(con, "accidents", f"keep {FIRST_YEAR} to {LAST_YEAR}",
          f"SELECT * FROM accidents WHERE {YEARS}")
     rule(con, "accidents", "keep mine employees, drop contractors",
@@ -95,8 +107,12 @@ def clean_accidents(con) -> None:
             trim(DEGREE_INJURY)                               AS degree,
             CASE WHEN lpad(trim(DEGREE_INJURY_CD), 2, '0') IN {LOST_TIME_CODES}
                  THEN 'lost time' ELSE 'minor' END            AS severity,
+            lpad(trim(DEGREE_INJURY_CD), 2, '0') IN {SERIOUS_CODES} AS serious,
             trim(CLASSIFICATION)                              AS classification,
             trim(ACCIDENT_TYPE)                               AS accident_type,
+            trim(NATURE_INJURY)                               AS nature_of_injury,
+            trim(INJ_BODY_PART)                               AS body_part,
+            trim(INJURY_SOURCE)                               AS injury_source,
             trim(OCCUPATION)                                  AS occupation,
             trim(ACTIVITY)                                    AS activity,
             trim(SUBUNIT)                                     AS subunit,
@@ -115,7 +131,8 @@ def clean_accidents(con) -> None:
 
 def clean_violations(con) -> None:
     con.execute("CREATE OR REPLACE TABLE violations AS SELECT * FROM raw_violations")
-    rule(con, "violations", "keep coal mines", f"SELECT * FROM violations WHERE {COAL}")
+    rule(con, "violations", "keep coal mines", f"SELECT * FROM violations WHERE {COAL_MINE}",
+         COAL_MINE_NOTE)
     rule(con, "violations", f"keep {FIRST_YEAR} to {LAST_YEAR}",
          f"SELECT * FROM violations WHERE {YEARS}")
     rule(con, "violations", "set types and trim text", f"""
@@ -131,8 +148,53 @@ def clean_violations(con) -> None:
             trim(LIKELIHOOD)                                  AS likelihood,
             trim(INJ_ILLNESS)                                 AS expected_injury,
             trim(NEGLIGENCE)                                  AS negligence,
-            TRY_CAST(NO_AFFECTED AS INTEGER)                  AS people_affected
+            TRY_CAST(NO_AFFECTED AS INTEGER)                  AS people_affected,
+            trim(PART_SECTION)                                AS rule_broken,
+            TRY_CAST(PROPOSED_PENALTY AS DOUBLE)              AS proposed_penalty
         FROM violations""")
+
+
+def clean_inspections(con) -> None:
+    con.execute("CREATE OR REPLACE TABLE inspections AS SELECT * FROM raw_inspections")
+    rule(con, "inspections", "keep coal mines", f"SELECT * FROM inspections WHERE {COAL_MINE}",
+         COAL_MINE_NOTE)
+    rule(con, "inspections", f"keep {FIRST_YEAR} to {LAST_YEAR}",
+         f"SELECT * FROM inspections WHERE {YEARS}")
+    rule(con, "inspections", "set types and trim text", f"""
+        SELECT
+            trim(EVENT_NO)                                    AS event_no,
+            lpad(trim(MINE_ID), 7, '0')                       AS mine_id,
+            CAST(CAL_YR AS INTEGER)                           AS cal_yr,
+            CAST(CAL_QTR AS INTEGER)                          AS cal_qtr,
+            try_strptime(trim(INSPECTION_BEGIN_DT), {DATE_FORMATS})::DATE AS begin_date,
+            try_strptime(trim(INSPECTION_END_DT), {DATE_FORMATS})::DATE   AS end_date,
+            trim(ACTIVITY_CODE)                               AS activity_code,
+            trim(ACTIVITY)                                    AS activity,
+            trim(ACTIVITY_CODE) = 'E01'                       AS regular_inspection,
+            TRY_CAST(NBR_INSPECTOR AS INTEGER)                AS inspectors,
+            coalesce(TRY_CAST("SUM(TOTAL_ON_SITE_HOURS)" AS DOUBLE), 0) AS on_site_hours
+        FROM inspections""")
+
+
+def clean_mines(con) -> None:
+    con.execute("CREATE OR REPLACE TABLE mines AS SELECT * FROM raw_mines")
+    rule(con, "mines", "keep coal mines", f"SELECT * FROM mines WHERE {COAL_MINE}",
+         COAL_MINE_NOTE)
+    rule(con, "mines", "set types and trim text", f"""
+        SELECT
+            lpad(trim(MINE_ID), 7, '0')                       AS mine_id,
+            trim(CURRENT_MINE_NAME)                           AS mine_name,
+            coalesce(nullif(trim(CURRENT_MINE_TYPE), ''), 'Unknown') AS mine_type,
+            trim(CURRENT_MINE_STATUS)                         AS status,
+            try_strptime(trim(CURRENT_STATUS_DT), {DATE_FORMATS})::DATE AS status_date,
+            trim(STATE)                                       AS state,
+            trim(FIPS_CNTY_NM)                                AS county,
+            trim(CURRENT_CONTROLLER_NAME)                     AS controller,
+            trim(CURRENT_OPERATOR_NAME)                       AS operator,
+            trim(CURRENT_103I)                                AS methane_spot_checks,
+            TRY_CAST(LATITUDE AS DOUBLE)                      AS latitude,
+            TRY_CAST(LONGITUDE AS DOUBLE)                     AS longitude
+        FROM mines""")
 
 
 def clean_hours(con) -> None:
@@ -147,7 +209,7 @@ def clean_hours(con) -> None:
             lpad(trim(MINE_ID), 7, '0')                 AS mine_id,
             CAST(CAL_YR AS INTEGER)                     AS cal_yr,
             CAST(CAL_QTR AS INTEGER)                    AS cal_qtr,
-            any_value(trim(MINE_NAME))                  AS mine_name,
+            any_value(trim(CURR_MINE_NM))               AS mine_name,
             any_value(trim(STATE))                      AS state,
             sum(TRY_CAST(HOURS_WORKED AS DOUBLE))       AS hours_worked,
             sum(TRY_CAST(AVG_EMPLOYEE_CNT AS DOUBLE))   AS avg_employees
@@ -166,7 +228,8 @@ def build_mine_quarter(con) -> None:
             SELECT mine_id, cal_yr, cal_qtr,
                    count(*)                                       AS injuries,
                    count(*) FILTER (WHERE severity = 'lost time') AS lost_time_injuries,
-                   count(*) FILTER (WHERE severity = 'minor')     AS minor_injuries
+                   count(*) FILTER (WHERE severity = 'minor')     AS minor_injuries,
+                   count(*) FILTER (WHERE serious)                AS serious_injuries
             FROM accidents GROUP BY 1, 2, 3
         ),
         dangers AS (
@@ -174,19 +237,33 @@ def build_mine_quarter(con) -> None:
                    count(*)                                AS dangers_cited,
                    count(*) FILTER (WHERE serious_danger)  AS serious_dangers
             FROM violations GROUP BY 1, 2, 3
+        ),
+        insp AS (
+            SELECT mine_id, cal_yr, cal_qtr,
+                   count(*)                                   AS inspections,
+                   count(*) FILTER (WHERE regular_inspection) AS regular_inspections,
+                   sum(on_site_hours)                         AS inspector_hours
+            FROM inspections GROUP BY 1, 2, 3
         )
         SELECT h.*,
+               coalesce(m.mine_type, 'Unknown')   AS mine_type,
                coalesce(i.injuries, 0)            AS injuries,
                coalesce(i.lost_time_injuries, 0)  AS lost_time_injuries,
                coalesce(i.minor_injuries, 0)      AS minor_injuries,
+               coalesce(i.serious_injuries, 0)    AS serious_injuries,
                coalesce(d.dangers_cited, 0)       AS dangers_cited,
-               coalesce(d.serious_dangers, 0)     AS serious_dangers
+               coalesce(d.serious_dangers, 0)     AS serious_dangers,
+               coalesce(n.inspections, 0)         AS inspections,
+               coalesce(n.regular_inspections, 0) AS regular_inspections,
+               coalesce(n.inspector_hours, 0)     AS inspector_hours
         FROM mine_hours h
+        LEFT JOIN mines m   USING (mine_id)
         LEFT JOIN inj i     USING (mine_id, cal_yr, cal_qtr)
         LEFT JOIN dangers d USING (mine_id, cal_yr, cal_qtr)
+        LEFT JOIN insp n    USING (mine_id, cal_yr, cal_qtr)
         ORDER BY mine_id, cal_yr, cal_qtr""")
     n = rows(con, "mine_quarter")
-    log(con, "join hours, injuries and dangers by mine and quarter",
+    log(con, "join hours, mine type, injuries, dangers and inspections by mine and quarter",
         "mine_quarter", n, n)
     check(con, "injuries at a mine and quarter with no hours on record", "accidents", """
         SELECT count(*) FROM accidents a
@@ -218,19 +295,23 @@ def main() -> int:
         print("No database yet. Run: python src/load.py")
         return 1
     con = duckdb.connect(str(DB_PATH))
-    needed = {"raw_accidents", "raw_violations", "raw_mine_hours"}
+    needed = {"raw_accidents", "raw_violations", "raw_mine_hours", "raw_inspections", "raw_mines"}
     have = {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables").fetchall()}
     if needed - have:
         print("Missing tables:", ", ".join(sorted(needed - have)), "- run src/load.py first")
         return 1
 
     con.execute("DELETE FROM cleaning_log WHERE stage IN ('clean', 'check')")
+    print("Cleaning hours")
+    clean_hours(con)
     print("Cleaning accidents")
     clean_accidents(con)
     print("Cleaning violations")
     clean_violations(con)
-    print("Cleaning hours")
-    clean_hours(con)
+    print("Cleaning inspections")
+    clean_inspections(con)
+    print("Cleaning mines")
+    clean_mines(con)
     print("Building the analysis table")
     build_mine_quarter(con)
     write_report(con)
@@ -244,7 +325,7 @@ def main() -> int:
     for yr, mines, mh, inj in summary:
         print(f"{yr}  {mines:>6,}  {mh:>14,}  {inj:>9,}")
     con.close()
-    print("\nNext: open a notebook and run sql/first_look.sql")
+    print("\nNext: open a notebook and run sql/rates_by_year.sql")
     return 0
 
 

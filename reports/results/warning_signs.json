@@ -1,0 +1,298 @@
+{
+  "forecast": {
+    "explained_beyond_type_average": {
+      "Average for the mine type": 0.0,
+      "The mine's own record (smoothed)": 0.2462579785256388,
+      "Model: own record and mine type": 0.24747650327320803,
+      "Model: every warning sign": 0.24919050910460938
+    },
+    "top_tenth_rate_lift_mines_over_20k_hours": 2.421991734803577,
+    "train_rows": 25705,
+    "test_rows": 9581,
+    "trees": 386,
+    "shap_share_by_family": {
+      "Own injury record": 0.4302,
+      "Size and operations": 0.2447,
+      "What inspectors found": 0.1498,
+      "Inspection effort": 0.0818,
+      "Mine and conditions": 0.078,
+      "Time of year": 0.0125,
+      "Accidents with no injury": 0.003
+    }
+  },
+  "forecast_groups_dropped": [
+    {
+      "family": "Own injury record",
+      "explained_without": 0.1698,
+      "share_of_edge_lost": 0.3187
+    },
+    {
+      "family": "Size and operations",
+      "explained_without": 0.2434,
+      "share_of_edge_lost": 0.0231
+    },
+    {
+      "family": "Time of year",
+      "explained_without": 0.2476,
+      "share_of_edge_lost": 0.0063
+    },
+    {
+      "family": "Mine and conditions",
+      "explained_without": 0.248,
+      "share_of_edge_lost": 0.0047
+    },
+    {
+      "family": "Accidents with no injury",
+      "explained_without": 0.2487,
+      "share_of_edge_lost": 0.0018
+    },
+    {
+      "family": "Inspection effort",
+      "explained_without": 0.2492,
+      "share_of_edge_lost": -0.0001
+    },
+    {
+      "family": "What inspectors found",
+      "explained_without": 0.2501,
+      "share_of_edge_lost": -0.0037
+    }
+  ],
+  "top_signs": [
+    {
+      "feature": "rate_12q",
+      "mean_abs_shap": 0.2945,
+      "direction": 1.0,
+      "family": "Own injury record",
+      "label": "Injury rate, last 3 years"
+    },
+    {
+      "feature": "ug_share",
+      "mean_abs_shap": 0.0958,
+      "direction": 1.0,
+      "family": "Size and operations",
+      "label": "Share of hours underground"
+    },
+    {
+      "feature": "rate_4q",
+      "mean_abs_shap": 0.0619,
+      "direction": 1.0,
+      "family": "Own injury record",
+      "label": "Injury rate, last 12 months"
+    },
+    {
+      "feature": "insp_hours_4q",
+      "mean_abs_shap": 0.0435,
+      "direction": 1.0,
+      "family": "Inspection effort",
+      "label": "Inspector hours, last 12 months"
+    },
+    {
+      "feature": "avg_employees",
+      "mean_abs_shap": 0.0313,
+      "direction": -1.0,
+      "family": "Size and operations",
+      "label": "Employees this quarter"
+    },
+    {
+      "feature": "emp_growth",
+      "mean_abs_shap": 0.0257,
+      "direction": 1.0,
+      "family": "Size and operations",
+      "label": "Workforce growth on a year ago"
+    },
+    {
+      "feature": "v_haul_4q",
+      "mean_abs_shap": 0.0257,
+      "direction": -1.0,
+      "family": "What inspectors found",
+      "label": "Haulage dangers, last 12 months"
+    },
+    {
+      "feature": "mine_type_code",
+      "mean_abs_shap": 0.0241,
+      "direction": 1.0,
+      "family": "Mine and conditions",
+      "label": "Mine type"
+    },
+    {
+      "feature": "shift_hours",
+      "mean_abs_shap": 0.0227,
+      "direction": -1.0,
+      "family": "Mine and conditions",
+      "label": "Hours per shift"
+    },
+    {
+      "feature": "hours_4q",
+      "mean_abs_shap": 0.0183,
+      "direction": -1.0,
+      "family": "Size and operations",
+      "label": "Hours worked, last 12 months"
+    },
+    {
+      "feature": "v_fire_4q",
+      "mean_abs_shap": 0.0178,
+      "direction": 1.0,
+      "family": "What inspectors found",
+      "label": "Coal dust and fire dangers, last 12 months"
+    },
+    {
+      "feature": "tph_change",
+      "mean_abs_shap": 0.0161,
+      "direction": 1.0,
+      "family": "Size and operations",
+      "label": "Tons per hour against the last year"
+    },
+    {
+      "feature": "v_elec_4q",
+      "mean_abs_shap": 0.0149,
+      "direction": 1.0,
+      "family": "What inspectors found",
+      "label": "Electrical dangers, last 12 months"
+    },
+    {
+      "feature": "tons_per_hour",
+      "mean_abs_shap": 0.0139,
+      "direction": 1.0,
+      "family": "Size and operations",
+      "label": "Tons of coal per hour worked"
+    },
+    {
+      "feature": "dangers_cited",
+      "mean_abs_shap": 0.0139,
+      "direction": 1.0,
+      "family": "What inspectors found",
+      "label": "Dangers found this quarter"
+    },
+    {
+      "feature": "v_vent_4q",
+      "mean_abs_shap": 0.0136,
+      "direction": 1.0,
+      "family": "What inspectors found",
+      "label": "Ventilation dangers, last 12 months"
+    },
+    {
+      "feature": "seam_height",
+      "mean_abs_shap": 0.0116,
+      "direction": -1.0,
+      "family": "Mine and conditions",
+      "label": "Seam height"
+    },
+    {
+      "feature": "inspector_hours",
+      "mean_abs_shap": 0.0115,
+      "direction": 1.0,
+      "family": "Inspection effort",
+      "label": "Inspector hours this quarter"
+    },
+    {
+      "feature": "qtr_next",
+      "mean_abs_shap": 0.0112,
+      "direction": -1.0,
+      "family": "Time of year",
+      "label": "Quarter of the year"
+    },
+    {
+      "feature": "inspections",
+      "mean_abs_shap": 0.0109,
+      "direction": 1.0,
+      "family": "Inspection effort",
+      "label": "Inspector visits this quarter"
+    }
+  ],
+  "same_mine": [
+    {
+      "sign": "Accident with no injury",
+      "unit": "yes/no",
+      "ratio": 1.0535,
+      "lo": 1.0002,
+      "hi": 1.1097,
+      "p": 0.0492,
+      "share_of_quarters_with_it": 0.0883
+    },
+    {
+      "sign": "Roof or rib fall with no injury",
+      "unit": "yes/no",
+      "ratio": 1.0391,
+      "lo": 0.9898,
+      "hi": 1.091,
+      "p": 0.1219,
+      "share_of_quarters_with_it": 0.0622
+    },
+    {
+      "sign": "Serious (S&S) dangers",
+      "unit": "per doubling",
+      "ratio": 1.0175,
+      "lo": 0.9935,
+      "hi": 1.0421,
+      "p": 0.1534,
+      "share_of_quarters_with_it": 0.4294
+    },
+    {
+      "sign": "Dangers that could be fatal or permanent",
+      "unit": "per doubling",
+      "ratio": 1.0041,
+      "lo": 0.9835,
+      "hi": 1.0251,
+      "p": 0.7016,
+      "share_of_quarters_with_it": 0.4233
+    },
+    {
+      "sign": "High negligence or reckless finding",
+      "unit": "yes/no",
+      "ratio": 1.0341,
+      "lo": 0.984,
+      "hi": 1.0868,
+      "p": 0.1855,
+      "share_of_quarters_with_it": 0.1761
+    },
+    {
+      "sign": "Stronger order (not fixed, unwarrantable, imminent danger)",
+      "unit": "yes/no",
+      "ratio": 1.0061,
+      "lo": 0.9406,
+      "hi": 1.0761,
+      "p": 0.859,
+      "share_of_quarters_with_it": 0.0605
+    },
+    {
+      "sign": "Repeat breaches of the same rule",
+      "unit": "per doubling",
+      "ratio": 1.0126,
+      "lo": 0.9902,
+      "hi": 1.0356,
+      "p": 0.2728,
+      "share_of_quarters_with_it": 0.5201
+    },
+    {
+      "sign": "Visit after a complaint",
+      "unit": "yes/no",
+      "ratio": 1.0765,
+      "lo": 1.0191,
+      "hi": 1.1371,
+      "p": 0.0084,
+      "share_of_quarters_with_it": 0.1233
+    },
+    {
+      "sign": "Workforce up 25% or more on a year ago",
+      "unit": "yes/no",
+      "ratio": 0.9975,
+      "lo": 0.9228,
+      "hi": 1.0783,
+      "p": 0.9499,
+      "share_of_quarters_with_it": 0.1683
+    },
+    {
+      "sign": "Tons of coal per hour worked",
+      "unit": "per doubling",
+      "ratio": 1.0314,
+      "lo": 0.9655,
+      "hi": 1.1018,
+      "p": 0.3592,
+      "share_of_quarters_with_it": 0.6162
+    }
+  ],
+  "same_mine_sample": {
+    "rows": 23124,
+    "mines": 842
+  }
+}

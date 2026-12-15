@@ -1,0 +1,113 @@
+createOrReplace
+
+	ref table Measure
+
+		measure 'Hours' = SUM ( mine_quarter[hours] )
+			formatString: #,0
+
+		measure 'Million hours' = [Hours] / 1000000
+			formatString: #,0.0
+
+		measure 'Injuries' = SUM ( mine_quarter[injuries] )
+			formatString: #,0
+
+		measure 'Lost time injuries' = SUM ( mine_quarter[lost_time] )
+			formatString: #,0
+
+		measure 'Minor injuries' = SUM ( mine_quarter[minor] )
+			formatString: #,0
+
+		measure 'Serious injuries' = SUM ( mine_quarter[serious] )
+			formatString: #,0
+
+		measure 'TIFR' = DIVIDE ( [Injuries], [Hours] ) * 1000000
+			formatString: #,0.0
+
+		measure 'LTIFR' = DIVIDE ( [Lost time injuries], [Hours] ) * 1000000
+			formatString: #,0.0
+
+		measure 'Minor injury rate' = DIVIDE ( [Minor injuries], [Hours] ) * 1000000
+			formatString: #,0.0
+
+		measure 'Serious injury rate' = DIVIDE ( [Serious injuries], [Hours] ) * 1000000
+			formatString: #,0.00
+
+		measure 'Mines working' = CALCULATE ( DISTINCTCOUNT ( mine_quarter[mine_id] ), mine_quarter[hours] > 0 )
+			formatString: #,0
+
+		measure 'TIFR change on previous year' =
+				VAR y = MAX ( dim_year[year] )
+				VAR thisYear = CALCULATE ( [TIFR], dim_year[year] = y )
+				VAR lastYear = CALCULATE ( [TIFR], dim_year[year] = y - 1 )
+				RETURN DIVIDE ( thisYear - lastYear, lastYear )
+			formatString: 0%
+
+		measure 'Injury reports' = COUNTROWS ( injuries )
+			formatString: #,0
+
+		measure 'Deaths' = CALCULATE ( COUNTROWS ( injuries ), injuries[severity_tier] = "Death" )
+			formatString: #,0
+
+		measure 'Deaths or permanent disabilities' = CALCULATE ( COUNTROWS ( injuries ), injuries[severity_group] = "Death or permanent disability" )
+			formatString: #,0
+
+		measure 'Serious per 1000 injuries' = DIVIDE ( [Deaths or permanent disabilities], [Injury reports] ) * 1000
+			formatString: #,0
+
+		measure 'Share of injuries' = DIVIDE ( [Injury reports], CALCULATE ( [Injury reports], ALLSELECTED ( injuries ) ) )
+			formatString: 0%
+
+		measure 'Share of deaths' = DIVIDE ( [Deaths], CALCULATE ( [Deaths], ALLSELECTED ( injuries ) ) )
+			formatString: 0%
+
+		measure 'Share of serious' = DIVIDE ( [Deaths or permanent disabilities], CALCULATE ( [Deaths or permanent disabilities], ALLSELECTED ( injuries ) ) )
+			formatString: 0%
+
+		measure 'Median days lost' = MEDIAN ( injuries[days_lost] )
+			formatString: #,0
+
+		measure 'Visits' = COUNTROWS ( inspections )
+			formatString: #,0
+
+		measure 'Inspector hours' = SUM ( inspections[on_site_hours] )
+			formatString: #,0
+
+		measure 'Share of inspector hours' = DIVIDE ( [Inspector hours], CALCULATE ( [Inspector hours], ALLSELECTED ( inspections ) ) )
+			formatString: 0%
+
+		measure 'Visits finding a serious danger' = DIVIDE ( CALCULATE ( [Visits], inspections[found_serious] = 1 ), [Visits] )
+			formatString: 0%
+
+		measure 'Visits that wrote nothing' = DIVIDE ( CALCULATE ( [Visits], inspections[found_anything] = 0 ), [Visits] )
+			formatString: 0%
+
+		measure 'Serious dangers per 10 inspector hours' = DIVIDE ( SUM ( inspections[serious_found] ), [Inspector hours] ) * 10
+			formatString: #,0.00
+
+		measure 'Average inspector hours per visit' = AVERAGE ( inspections[on_site_hours] )
+			formatString: #,0
+
+		measure 'Visits followed by an injury within 90 days' = DIVIDE ( CALCULATE ( [Visits], inspections[injuries_next_90_days] > 0 ), [Visits] )
+			formatString: 0%
+
+		measure 'Citations' = COUNTROWS ( violations )
+			formatString: #,0
+
+		measure 'Serious share of citations' = AVERAGE ( violations[serious] )
+			formatString: 0%
+
+		measure 'Median days to fix' = MEDIAN ( violations[days_to_fix] )
+			formatString: #,0
+
+		measure 'Fixed the same day' =
+				DIVIDE (
+				CALCULATE ( [Citations], violations[days_to_fix] = 0 ),
+				CALCULATE ( [Citations], NOT ISBLANK ( violations[days_to_fix] ) )
+				)
+			formatString: 0%
+
+		measure 'Came back within a year' = AVERAGE ( violations[came_back] )
+			formatString: 0%
+
+		measure 'Repeat injuries per million hours' = DIVIDE ( SUM ( followups[repeats_6_months] ), SUM ( followups[hours_after] ) ) * 1000000
+			formatString: #,0.0

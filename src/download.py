@@ -7,8 +7,7 @@ Run from the project folder:
 Source: US Mine Safety and Health Administration (MSHA) open data,
 https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp
 The files are refreshed every Friday. The site is down for maintenance from
-Friday 10 PM to Saturday 10 AM US Eastern time, which is Saturday 2 PM to
-Sunday 2 AM in Melbourne.
+Friday 10 PM to Saturday 10 AM US Eastern time.
 """
 from __future__ import annotations
 

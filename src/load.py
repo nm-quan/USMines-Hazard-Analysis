@@ -4,7 +4,7 @@ Run from the project folder, after download.py:
     python3 src/load.py
 
 Creates data/mine_safety.duckdb with one raw_* table per file. Every column is
-loaded as text so nothing is changed on the way in; clean.py sets proper types.
+loaded as text, with only the outer quote marks removed; clean.py sets proper types.
 Each load is written to the cleaning_log table: lines in the file against rows
 loaded, the reader settings that worked, and any rows that could not be read.
 """
@@ -29,12 +29,12 @@ TABLES = {
     "Mines": "raw_mines",
 }
 
-# Reader settings to try in order. The first that reads every row wins.
-ATTEMPTS = [
-    "encoding='utf-8'",
-    "encoding='latin-1'",              # older files often use this encoding
-    "encoding='latin-1', quote=''",    # treat quote marks as ordinary characters
-]
+UTF8_DIR = ROOT / "data" / "utf8"   # repaired copies of files with mixed encodings
+
+# MSHA wraps text in quote marks but does not escape quote marks inside a value,
+# e.g. "PORTABLE PLANT "B"", which breaks a normal CSV reader. So quote marks are
+# read as ordinary characters, and strip_quotes() removes the outer pair after.
+READ_OPTS = "encoding='utf-8', quote=''"
 
 LOG_DDL = """
 CREATE TABLE IF NOT EXISTS cleaning_log (
@@ -69,6 +69,26 @@ def find_text_file(folder: Path) -> Path | None:
     return files[0] if files else None
 
 
+def to_utf8(path: Path) -> tuple[Path, int]:
+    """Most lines are UTF-8, but a few names hold Windows-1252 characters such as
+    a curly apostrophe, and DuckDB drops those rows. Decode each such line as
+    Windows-1252 and write a UTF-8 copy. Returns the file to read and the lines fixed."""
+    UTF8_DIR.mkdir(parents=True, exist_ok=True)
+    out = UTF8_DIR / path.name
+    fixed = 0
+    with open(path, "rb") as src, open(out, "w", encoding="utf-8", newline="") as dst:
+        for line in src:
+            try:
+                dst.write(line.decode("utf-8"))
+            except UnicodeDecodeError:
+                dst.write(line.decode("cp1252", errors="replace"))
+                fixed += 1
+    if fixed == 0:
+        out.unlink()
+        return path, 0
+    return out, fixed
+
+
 def read_sql(path: Path, table: str, opts: str) -> str:
     quoted = str(path).replace("'", "''")
     return (
@@ -77,31 +97,41 @@ def read_sql(path: Path, table: str, opts: str) -> str:
     )
 
 
+def strip_quotes(con: duckdb.DuckDBPyConnection, table: str) -> None:
+    """Remove the outer quote marks from every value, and spaces around column names."""
+    cols = [r[0] for r in con.execute(f"DESCRIBE {table}").fetchall()]
+    select = ", ".join(
+        f"""CASE WHEN length("{c}") >= 2 AND "{c}" LIKE '"%"' THEN "{c}"[2:-2] """
+        f"""ELSE "{c}" END AS "{c.strip()}\""""
+        for c in (c.replace('"', '""') for c in cols)
+    )
+    con.execute(f"CREATE OR REPLACE TABLE {table} AS SELECT {select} FROM {table}")
+
+
 def load_one(con: duckdb.DuckDBPyConnection, path: Path, table: str) -> None:
+    con.execute(f"DROP TABLE IF EXISTS rejected_rows_{table}")
     lines = count_data_lines(path)
-    last_error = ""
-    for opts in ATTEMPTS:
-        try:
-            con.execute(read_sql(path, table, opts))
-            note = f"read with {opts}"
-            break
-        except duckdb.Error as e:
-            last_error = str(e).splitlines()[0]
-    else:
-        # Every setting hit a bad row. Load what can be read, and keep the bad
-        # rows in their own table so they can be checked by hand.
+    src, fixed = to_utf8(path)
+    note = f"{fixed:,} lines converted from Windows-1252 to UTF-8" if fixed else "read as UTF-8"
+    try:
+        con.execute(read_sql(src, table, READ_OPTS))
+    except duckdb.Error as e:
+        # A row did not split into the right columns. Load what can be read, and
+        # keep the bad rows in their own table so they can be checked by hand.
+        last_error = str(e).splitlines()[0]
         opts = (
-            "encoding='latin-1', store_rejects=true, "
+            f"{READ_OPTS}, store_rejects=true, "
             f"rejects_table='tmp_rejects_{table}', rejects_scan='tmp_scan_{table}'"
         )
-        con.execute(read_sql(path, table, opts))
+        con.execute(read_sql(src, table, opts))
         con.execute(
             f"CREATE OR REPLACE TABLE rejected_rows_{table} AS "
             f"SELECT * FROM tmp_rejects_{table}"
         )
         bad = con.execute(f"SELECT count(DISTINCT line) FROM rejected_rows_{table}").fetchone()[0]
-        note = f"{bad:,} rows unreadable, kept in rejected_rows_{table}. First error: {last_error}"
+        note += f". {bad:,} rows unreadable, kept in rejected_rows_{table}. First error: {last_error}"
 
+    strip_quotes(con, table)
     rows = con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
     cols = len(con.execute(f"DESCRIBE {table}").fetchall())
     if rows != lines:

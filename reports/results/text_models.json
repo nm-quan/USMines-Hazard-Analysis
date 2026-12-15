@@ -1,0 +1,253 @@
+{
+  "cause_classifier": {
+    "C": 30,
+    "classes": 14,
+    "train_reports": 14555,
+    "test_reports": 4493,
+    "accuracy": 0.7649677275762297,
+    "macro_f1": 0.5640993389780511,
+    "weighted_f1": 0.7551433045816357,
+    "majority_class": "HANDLING OF MATERIALS",
+    "majority_class_accuracy": 0.3472067660805698,
+    "most_confused": [
+      {
+        "true": "MACHINERY",
+        "pred": "HANDLING OF MATERIALS",
+        "reports": 115
+      },
+      {
+        "true": "MACHINERY",
+        "pred": "FALL OF ROOF OR BACK",
+        "reports": 88
+      },
+      {
+        "true": "SLIP OR FALL OF PERSON",
+        "pred": "HANDLING OF MATERIALS",
+        "reports": 76
+      },
+      {
+        "true": "POWERED HAULAGE",
+        "pred": "HANDLING OF MATERIALS",
+        "reports": 69
+      },
+      {
+        "true": "HANDLING OF MATERIALS",
+        "pred": "MACHINERY",
+        "reports": 66
+      },
+      {
+        "true": "HANDLING OF MATERIALS",
+        "pred": "SLIP OR FALL OF PERSON",
+        "reports": 56
+      },
+      {
+        "true": "HANDTOOLS (NONPOWERED)",
+        "pred": "HANDLING OF MATERIALS",
+        "reports": 47
+      },
+      {
+        "true": "OTHER",
+        "pred": "HANDLING OF MATERIALS",
+        "reports": 34
+      }
+    ]
+  },
+  "cause_classifier_by_cause": [
+    {
+      "cause": "HANDLING OF MATERIALS",
+      "f1": 0.8075,
+      "precision": 0.7574,
+      "recall": 0.8647,
+      "test_reports": 1560
+    },
+    {
+      "cause": "SLIP OR FALL OF PERSON",
+      "f1": 0.8352,
+      "precision": 0.8124,
+      "recall": 0.8594,
+      "test_reports": 761
+    },
+    {
+      "cause": "MACHINERY",
+      "f1": 0.6318,
+      "precision": 0.7338,
+      "recall": 0.5547,
+      "test_reports": 631
+    },
+    {
+      "cause": "POWERED HAULAGE",
+      "f1": 0.7745,
+      "precision": 0.8103,
+      "recall": 0.7418,
+      "test_reports": 426
+    },
+    {
+      "cause": "HANDTOOLS (NONPOWERED)",
+      "f1": 0.8156,
+      "precision": 0.8307,
+      "recall": 0.801,
+      "test_reports": 392
+    },
+    {
+      "cause": "FALL OF ROOF OR BACK",
+      "f1": 0.7715,
+      "precision": 0.6946,
+      "recall": 0.8677,
+      "test_reports": 325
+    },
+    {
+      "cause": "FALL OF FACE/RIB/PILLAR/SIDE/HIGHWALL",
+      "f1": 0.6966,
+      "precision": 0.6596,
+      "recall": 0.7381,
+      "test_reports": 84
+    },
+    {
+      "cause": "OTHER",
+      "f1": 0.3279,
+      "precision": 0.4651,
+      "recall": 0.2532,
+      "test_reports": 79
+    },
+    {
+      "cause": "STEPPING OR KNEELING ON OBJECT",
+      "f1": 0.6129,
+      "precision": 0.7755,
+      "recall": 0.5067,
+      "test_reports": 75
+    },
+    {
+      "cause": "STRIKING OR BUMPING",
+      "f1": 0.4884,
+      "precision": 0.7778,
+      "recall": 0.3559,
+      "test_reports": 59
+    },
+    {
+      "cause": "EXPLODING VESSELS UNDER PRESSURE",
+      "f1": 0.4688,
+      "precision": 0.6522,
+      "recall": 0.3659,
+      "test_reports": 41
+    },
+    {
+      "cause": "ELECTRICAL",
+      "f1": 0.6667,
+      "precision": 0.8889,
+      "recall": 0.5333,
+      "test_reports": 30
+    },
+    {
+      "cause": "FALLING/SLIDING/ROLLING MATERIALS",
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "test_reports": 23
+    },
+    {
+      "cause": "NONPOWERED HAULAGE",
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "test_reports": 7
+    }
+  ],
+  "serious_potential": {
+    "C": 10,
+    "train_serious": 227,
+    "test_serious": 60,
+    "test_auc": 0.8935972629521016,
+    "test_average_precision": 0.2305154230971446,
+    "test_base_rate": 0.013354106387714223,
+    "serious_in_top_5pct": 0.5166666666666667
+  },
+  "flagged": {
+    "minor_injuries_2023_2025": 1327,
+    "top_n": 50,
+    "high_energy_share_top": 0.54,
+    "high_energy_share_all_minor": 0.32705350414468726,
+    "top_causes": {
+      "HANDLING OF MATERIALS": 15,
+      "POWERED HAULAGE": 12,
+      "MACHINERY": 10,
+      "HANDTOOLS (NONPOWERED)": 4,
+      "FALL OF ROOF OR BACK": 3,
+      "SLIP OR FALL OF PERSON": 2,
+      "INUNDATION": 2,
+      "STRIKING OR BUMPING": 1,
+      "NONPOWERED HAULAGE": 1
+    },
+    "score_cutoff_top_n": 0.12323233346605719,
+    "minor_at_or_above_cutoff_all_years": 213
+  },
+  "flagged_cause_share": {
+    "HANDLING OF MATERIALS": {
+      "flagged": 0.3,
+      "all_minor": 0.3715
+    },
+    "POWERED HAULAGE": {
+      "flagged": 0.24,
+      "all_minor": 0.0641
+    },
+    "MACHINERY": {
+      "flagged": 0.2,
+      "all_minor": 0.165
+    },
+    "HANDTOOLS (NONPOWERED)": {
+      "flagged": 0.08,
+      "all_minor": 0.1703
+    },
+    "FALL OF ROOF OR BACK": {
+      "flagged": 0.06,
+      "all_minor": 0.0708
+    },
+    "SLIP OR FALL OF PERSON": {
+      "flagged": 0.04,
+      "all_minor": 0.0972
+    },
+    "INUNDATION": {
+      "flagged": 0.04,
+      "all_minor": 0.0015
+    },
+    "STRIKING OR BUMPING": {
+      "flagged": 0.02,
+      "all_minor": 0.0226
+    },
+    "NONPOWERED HAULAGE": {
+      "flagged": 0.02,
+      "all_minor": 0.0008
+    },
+    "FALLING/SLIDING/ROLLING MATERIALS": {
+      "flagged": 0.0,
+      "all_minor": 0.0053
+    },
+    "EXPLOSIVES AND BREAKING AGENTS": {
+      "flagged": 0.0,
+      "all_minor": 0.0008
+    },
+    "FALL OF FACE/RIB/PILLAR/SIDE/HIGHWALL": {
+      "flagged": 0.0,
+      "all_minor": 0.0068
+    },
+    "ELECTRICAL": {
+      "flagged": 0.0,
+      "all_minor": 0.0038
+    },
+    "EXPLODING VESSELS UNDER PRESSURE": {
+      "flagged": 0.0,
+      "all_minor": 0.009
+    },
+    "OTHER": {
+      "flagged": 0.0,
+      "all_minor": 0.006
+    },
+    "STEPPING OR KNEELING ON OBJECT": {
+      "flagged": 0.0,
+      "all_minor": 0.0045
+    }
+  },
+  "hand_check": {
+    "flagged_serious_potential": 30,
+    "random_serious_potential": 17
+  }
+}
