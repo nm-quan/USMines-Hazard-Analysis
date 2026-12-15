@@ -33,6 +33,8 @@ An end-to-end analysis of ten years of public safety records from US coal mines,
 
 ## Dashboard
 
+![Power BI overview page](powerbi/overview.png)
+
 A four-page Power BI report:
 
 1. **Overview:** injury rates over time, and the mines most in need of attention.
@@ -100,6 +102,7 @@ python src/fixes.py            # fixes that come back
 
 # Dashboard tables and the report
 python src/export.py
+python src/charts.py           # simple charts for the report
 cd reports && latexmk -pdf report.tex
 ```
 
@@ -121,6 +124,7 @@ src/
   follow_up.py                     which follow-up stops a repeat injury
   fixes.py                         which fixes come back
   export.py                        tables for the Power BI report
+  charts.py                        the report's charts, drawn from the saved results
   measures.py                      builds powerbi/measures.tmdl from measures.dax
 sql/rates_by_year.sql              injury rates by year
 notebooks/
@@ -128,7 +132,8 @@ notebooks/
   data_tour.ipynb                  every table in the database and how they join
 reports/
   report.pdf, report.tex           the full report
-  figures/                         charts
+  charts/                          the report's charts
+  figures/                         detailed charts from each analysis script
   results/                         model results, key numbers and the hand-checked reports
 powerbi/                           DAX measures and theme for the Power BI report
 ```

@@ -18,7 +18,7 @@
 \usepackage[section]{placeins}
 \usepackage[colorlinks=true,linkcolor=ink,urlcolor=brand,citecolor=brand]{hyperref}
 
-\graphicspath{{figures/}}
+\graphicspath{{charts/}}
 
 \definecolor{brand}{HTML}{2A78D6}
 \definecolor{ink}{HTML}{0B0B0B}
@@ -248,8 +248,8 @@ The fall in serious injuries rests on 94 and 60 injuries, too few to be sure of.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{rates_by_year}
-\caption{Injury rates by year and kind of injury.}\label{fig:rates}
+\includegraphics[width=0.6\linewidth]{injury_rates}
+\caption{Injury rates by year.}\label{fig:rates}
 \end{figure}
 
 \subsection{Within the same mines}
@@ -276,7 +276,13 @@ The 57 largest mines worked at least a million hours in both 2015--17 and 2023--
 
 \subsection{What injures is not what kills}
 
-Grouping causes by the energy involved shows why the total rate says little about deaths (Table~\ref{tab:energy}). Most of the injuries that move the total rate come from causes that almost never kill.
+Grouping causes by the energy involved shows why the total rate says little about deaths (Table~\ref{tab:energy}). Most of the injuries that move the total rate come from causes that almost never kill (Figure~\ref{fig:kills}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{what_kills}
+\caption{Share of injuries and deaths by cause energy, 2015--2025.}\label{fig:kills}
+\end{figure}
 
 \begin{table}[htbp]
 \caption{Injuries and deaths by kind of cause, 2015--2025.}\label{tab:energy}
@@ -320,6 +326,12 @@ The 50 the model ranked highest & 16 & 14 & 20 \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{hand_check}
+\caption{Hand check of minor injury reports, 2023--25.}\label{fig:hand}
+\end{figure}
 
 Some of the flagged reports, each recorded as a minor injury:
 \begin{itemize}
@@ -370,21 +382,15 @@ Above the limit & 12 & 3.6\tm & 1.9\tm{} (1.51--2.37) \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{limits_next_year}
-\caption{What happened in the 12 months after a period that looked worse.}\label{fig:next}
+\includegraphics[width=0.6\linewidth]{bad_quarters}
+\caption{Next-year injury rate relative to normal, by how the bad period was judged (95\% CI).}\label{fig:next}
 \end{figure}
 
 One quarter says little. Since 2017, 1,258 quarters looked clearly worse and 1,238 of them (98\%) were inside the limit. Even the 20 quarters above it fell back to 1.2 times normal: most spikes were single events. Twelve months says more. Mine-years above the limit stayed at 1.9 times normal the next year.
 
 \subsection{Compared with similar mines}
 
-A mine that has been bad for years has a high normal rate, so it never trips its own limit. A second view compares each mine with the average for its type in the same year (Figure~\ref{fig:funnel}). In 2025, 159 of 566 mines had a rate above their type's average, but only 7 were above it by more than luck explains (Table~\ref{tab:peer}). All 7 are large underground mines.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{funnel_2025}
-\caption{Each mine's 2025 injury rate against the average for its type, with the range luck explains.}\label{fig:funnel}
-\end{figure}
+A mine that has been bad for years has a high normal rate, so it never trips its own limit. A second view compares each mine with the average for its type in the same year. In 2025, 159 of 566 mines had a rate above their type's average, but only 7 were above it by more than luck explains (Table~\ref{tab:peer}). All 7 are large underground mines.
 
 \begin{table}[htbp]
 \caption{Mines above their type's average by more than luck explains, 2025.}\label{tab:peer}
@@ -412,7 +418,13 @@ Reacting to every bad quarter would mean chasing noise about 49 times in 50. A 1
 
 Across all mines, the link between hazards found and later injuries looks strong. Mine-quarters where inspectors found more than 10 serious hazards had 3.2 times the injury rate the next quarter of those with none. But 90\% of those hours were at underground mines, which have both more hazards cited and more injuries, so the comparison mixes up the hazard with the type of mine.
 
-A negative binomial regression of next quarter's injuries was therefore built up one allowance at a time, on 25,925 mine-quarters at the 918 mines with at least one injury (Table~\ref{tab:link}).
+A negative binomial regression of next quarter's injuries was therefore built up one allowance at a time, on 25,925 mine-quarters at the 918 mines with at least one injury (Table~\ref{tab:link}, Figure~\ref{fig:link}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{dangers_link}
+\caption{Change in next-quarter injuries per doubling of serious hazards, Models M1--M6 of Table~\ref{tab:link} (95\% CI).}\label{fig:link}
+\end{figure}
 
 \begin{table}[htbp]
 \caption{Injuries next quarter per doubling of serious hazards found, as allowances are added.}\label{tab:link}
@@ -441,16 +453,16 @@ Everything known at the end of a quarter was then tested as a warning sign for t
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{signs_groups}
-\caption{How much of the forecast's edge is lost when each group of warning signs is left out.}\label{fig:groups}
+\includegraphics[width=0.6\linewidth]{forecast_groups}
+\caption{Forecast accuracy lost when each group of signs is removed.}\label{fig:groups}
 \end{figure}
 
 \textbf{Same mine over time.} For each sign, a regression asked whether a mine had more injuries after quarters with that sign than in its other quarters, allowing for inspector hours and the current quarter's injuries (23,124 mine-quarters at 842 mines). Two signs came before more injuries: a visit after a miner's complaint (1.08\tm, 1.02--1.14) and an accident in which nobody was hurt (1.05\tm, 1.00--1.11). Serious hazards, hazards that could be fatal, high negligence, stronger orders and repeat breaches showed no clear link (Figure~\ref{fig:signs}).
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.9\linewidth]{signs_same_mine}
-\caption{Injuries next quarter after a quarter with each sign, compared with the same mine's other quarters.}\label{fig:signs}
+\includegraphics[width=0.6\linewidth]{warning_signs}
+\caption{Change in next-quarter injuries after each sign, same mine (95\% CI). Black: clear result.}\label{fig:signs}
 \end{figure}
 
 Where injuries will happen next is best predicted by where they happened before. Workers' complaints and accidents without injury are the two signals worth watching beyond the injury record. Hazards found should be treated as things to fix, not as a forecast.
@@ -476,8 +488,8 @@ Biggest mines first (hours only) & 71.9\% & 67--78\% \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{watch_list_capture}
-\caption{Share of next quarter's injuries caught by each watch list.}\label{fig:watch}
+\includegraphics[width=0.6\linewidth]{watch_list}
+\caption{Share of next-quarter injuries at the top 10\% of mines, 2023--25.}\label{fig:watch}
 \end{figure}
 
 The regression beat the simple rule in all 12 test quarters, but by only 1.7 points on average (0.9--2.4). Most of any list's success comes from size: checking the biggest mines first already catches 72\%. The simple rule still finds riskier mines, not only bigger ones: among mines with at least 10 workers, its top tenth had 2.6 times the average injury rate the next quarter, against 1.2 times for ranking by size. It is easier to explain and check, so it is the one to use.
@@ -532,8 +544,8 @@ Full inspections find something most often because they are long: they took 84\%
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{visit_finds}
-\caption{What different kinds of visit find, in total and per inspector hour.}\label{fig:visits}
+\includegraphics[width=0.6\linewidth]{visit_finds}
+\caption{Serious hazards found per 10 inspector hours, by visit type.}\label{fig:visits}
 \end{figure}
 
 \section{Do injuries fall after a visit?}
@@ -560,15 +572,21 @@ During the inspection & & 1.00\tm{} (0.87--1.15) \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{before_after}
-\caption{Injuries before and after a visit, against the same mine three months earlier.}\label{fig:before}
+\includegraphics[width=0.6\linewidth]{before_after}
+\caption{Injury rate around a visit, relative to 9--12 weeks before (95\% CI).}\label{fig:before}
 \end{figure}
 
 Complaints came when injuries were running slightly high, and the rate stayed slightly high in the month after the visit. Full inspections at surface mines and plants, which take a median of 16 days and happen about twice a year, were followed by no clear change. Underground mines are inspected almost continuously, so they have no clean before and after.
 
 \section{Does citing a kind of hazard prevent that kind of injury?}
 
-For each kind of injury, a negative binomial regression asked whether a mine had fewer or more of that injury in the quarter after more citations of the matching hazard, compared with itself and allowing for inspector hours and every other kind of citation (Table~\ref{tab:match}).
+For each kind of injury, a negative binomial regression asked whether a mine had fewer or more of that injury in the quarter after more citations of the matching hazard, compared with itself and allowing for inspector hours and every other kind of citation (Table~\ref{tab:match}, Figure~\ref{fig:match}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{matching_hazards}
+\caption{Change in matching injuries per doubling of matching citations (95\% CI).}\label{fig:match}
+\end{figure}
 
 \begin{table}[htbp]
 \caption{Injuries next quarter per doubling of matching citations this quarter.}\label{tab:match}
@@ -610,8 +628,8 @@ Stronger order & 13\% & 0.98\tm{} (0.79--1.20) & 1.01\tm{} (0.94--1.08) \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{follow_up}
-\caption{Same-kind injuries in the six months after an injury, by follow-up, against injuries at the same mine without it.}\label{fig:follow}
+\includegraphics[width=0.6\linewidth]{follow_up}
+\caption{Change in repeat roof falls within six months, by follow-up (95\% CI). Black: clear result.}\label{fig:follow}
 \end{figure}
 
 Roof control follow-up came before 14\% fewer repeat roof falls, and a roof control technical investigation before 8\% fewer, with no change in other injuries: the pattern expected of a follow-up that works on its target hazard (Table~\ref{tab:roof}, Figure~\ref{fig:follow}). After haulage injuries (1,416) and machinery injuries (1,821), no follow-up showed a clear effect; citing the matching hazard gave 0.95\tm{} (0.79--1.15) and 1.02\tm{} (0.87--1.20).
@@ -624,8 +642,8 @@ Every citation has a deadline to fix the problem. Of 384,408 violations fixed by
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{fixes_came_back}
-\caption{Share of fixes followed by the same rule broken again at the same mine within a year.}\label{fig:fixes}
+\includegraphics[width=0.6\linewidth]{fixes_history}
+\caption{Share of fixes followed by the same violation within a year, by prior citations of that rule.}\label{fig:fixes}
 \end{figure}
 
 \begin{itemize}
