@@ -2,11 +2,12 @@
 
 **Can safety data warn us before people get hurt, and show which safety checks actually work?**
 
-An end-to-end analysis of ten years of public safety records from US coal mines, 2015 to 2025. Six government files (8.8 million raw rows) are cleaned into 19,048 injuries, 426,841 hazards cited by inspectors and 121,429 inspections across 2,077 mines, then analysed with statistical models, machine learning and text analytics, and presented in a Power BI report.
+An analysis of US coal mine safety records, 2015 to 2025: 19,048 injuries, 426,841 hazards and 121,429 inspections across 2,077 mines.
 
-**Tools:** Python (pandas, statsmodels, scikit-learn, LightGBM, SHAP), DuckDB SQL, Power BI.
+Tools: Python, DuckDB SQL, statsmodels, scikit-learn, LightGBM, Power BI.
 
-**The full report, with charts and methods: [reports/report.pdf](reports/report.pdf)** (LaTeX source in [reports/report.tex](reports/report.tex)).
+- Report: [reports/report.pdf](reports/report.pdf)
+- Power BI dashboard: [powerbi/dashboard.pdf](powerbi/dashboard.pdf)
 
 ## Key findings
 
