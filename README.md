@@ -35,6 +35,8 @@ An end-to-end analysis of ten years of public safety records from US coal mines,
 
 ![Power BI overview page](powerbi/overview.png)
 
+All pages as a PDF: [powerbi/dashboard.pdf](powerbi/dashboard.pdf)
+
 A four-page Power BI report:
 
 1. **Overview:** injury rates over time, and the mines most in need of attention.
